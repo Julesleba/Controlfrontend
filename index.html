@@ -27,6 +27,7 @@
     button { border:0; cursor:pointer; padding:11px 14px; border-radius:12px; font-weight:800; font-size:0.9rem; color:#fff; transition:.15s; }
     button:active{ transform:scale(.98); }
     .b-blue{ background:linear-gradient(180deg,#2563eb,#1d4ed8); } .b-green{ background:linear-gradient(180deg,#16a34a,#15803d); } .b-amber{ background:linear-gradient(180deg,#d97706,#b45309); } .b-red{ background:linear-gradient(180deg,#dc2626,#b91c1c); } .b-ghost{ background:#1e293b; border:1px solid #334155; }
+    .b-violet{ background:linear-gradient(180deg,#7c3aed,#6d28d9); }
     .controls { display:grid; grid-template-columns:repeat(4,1fr); gap:10px; }
     @media(max-width:700px){ .controls{grid-template-columns:1fr 1fr} }
     .config-grid { display:grid; grid-template-columns:1fr 1fr 1fr auto; gap:10px; align-items:end; margin-top:12px; }
@@ -61,6 +62,11 @@
     @media(max-width:800px){ .row2{grid-template-columns:1fr} }
     .report-box { background:var(--card2); border:1px solid #1e293b; border-radius:14px; padding:13px; }
     .report-total { font-size:1.5rem; font-weight:900; margin:6px 0 2px; }
+    .logs-head { display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; margin:0 0 8px; }
+    .logs-head h3 { margin:0; }
+    .logs-actions { display:flex; gap:8px; flex-wrap:wrap; }
+    .logs-actions button { padding:8px 12px; font-size:0.82rem; }
+    .copy-ok { color:#4ade80 !important; }
   </style>
 </head>
 <body>
@@ -200,10 +206,19 @@
       <div style="overflow-x:auto;"><table><thead><tr><th>#</th><th>Date</th><th>Entry</th><th>Exit</th><th>Qty</th><th>PnL</th><th>Result</th><th>Reason</th></tr></thead><tbody id="tradesBody"><tr><td colspan="8">Connect to load trades.</td></tr></tbody></table></div>
     </div>
     <div class="card">
-      <h3>📜 Live Logs</h3>
-      <div class="sub">Newest first - from bot memory</div>
+      <div class="logs-head">
+        <h3>📜 Live Logs</h3>
+        <div class="logs-actions">
+          <button class="b-violet" id="copyLogsBtn" onclick="copyLogs()">📋 Copy All Logs</button>
+        </div>
+      </div>
+      <div class="sub">Newest first - from bot memory • Tap Copy to copy all at once and paste to me</div>
       <div class="logs" id="logsBox">Connect to view logs...</div>
-      <button class="b-ghost" style="margin-top:10px; width:100%;" onclick="loadDashboard()">↻ Refresh Now</button>
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:10px;">
+        <button class="b-violet" onclick="copyLogs()">📋 Copy All Logs</button>
+        <button class="b-ghost" onclick="loadDashboard()">↻ Refresh Now</button>
+      </div>
+      <div id="copyMsg" class="msg" style="margin-top:8px;"></div>
     </div>
   </div>
 </div>
@@ -214,8 +229,10 @@
   const msgEl = document.getElementById('statusMsg');
   apiUrlEl.value = localStorage.getItem('bot_api_url') || '';
   secretEl.value = localStorage.getItem('bot_admin_secret') || '';
+  let lastLogsText = '';
 
   function setMsg(t, isErr=false){ msgEl.textContent=t; msgEl.style.color=isErr?'#f87171':'#93c5fd'; }
+  function setCopyMsg(t, isOk=true){ const el=document.getElementById('copyMsg'); el.textContent=t; el.style.color=isOk?'#4ade80':'#f87171'; }
   function getCreds(){
     const baseUrl = apiUrlEl.value.trim().replace(/\/+$/,'');
     const secret = secretEl.value.trim();
@@ -246,6 +263,31 @@
   function fmtPnl(v){ const n=Number(v||0); return (n>=0?'+$':'-$')+Math.abs(n).toFixed(4); }
   function fmtPct(v){ const n=Number(v||0); return (n>=0?'+':'')+n.toFixed(2)+'%'; }
   function isTyping(){ const a=document.activeElement; return a && (a.tagName==='INPUT' || a.tagName==='SELECT' || a.tagName==='TEXTAREA'); }
+  // NEW: Copy all logs at once - works on WhatsApp mobile + PC
+  async function copyLogs(){
+    const text = (lastLogsText || document.getElementById('logsBox').textContent || '').trim();
+    if(!text || text === 'Connect to view logs...' || text === 'No logs yet.'){
+      setCopyMsg('No logs to copy yet - connect first.', false);
+      return;
+    }
+    try{
+      if(navigator.clipboard && navigator.clipboard.writeText){
+        await navigator.clipboard.writeText(text);
+      } else {
+        // Fallback for old browsers / WebView
+        const ta=document.createElement('textarea');
+        ta.value=text; ta.style.position='fixed'; ta.style.opacity='0';
+        document.body.appendChild(ta); ta.select();
+        document.execCommand('copy'); document.body.removeChild(ta);
+      }
+      const lines = text.split('\n').filter(Boolean).length;
+      setCopyMsg(`✅ Copied ${lines} logs! Now paste it to me in chat.`);
+      const btn=document.getElementById('copyLogsBtn');
+      if(btn){ const old=btn.textContent; btn.textContent='✅ Copied!'; setTimeout(()=>{ btn.textContent=old; }, 2000); }
+    }catch(e){
+      setCopyMsg('Copy blocked by browser - long-press the logs box, Select All, Copy.', false);
+    }
+  }
   // Fallback if backend is old: compute trailing locally from entry
   function fallbackTrailing(entry, qty, peak, active, now){
     if(!entry) return null;
@@ -452,7 +494,10 @@
       } else {
         tbody.innerHTML=d.trades.map(t=>`<tr><td>${t.tradeNumber ?? t.id}</td><td>${t.date||''}</td><td>${fmt(t.entryPrice)}</td><td>${fmt(t.exitPrice)}</td><td>${t.qty}</td><td class="${t.pnlUsdt>=0?'win':'loss'}">${t.pnlUsdt>=0?'+':''}$${Number(t.pnlUsdt).toFixed(4)}</td><td><span class="badge ${t.outcome==='WIN'?'win':'loss'}">${t.outcome}</span></td><td>${t.reason||''}</td></tr>`).join('');
       }
-      document.getElementById('logsBox').textContent=(d.logs||[]).join('\n')||'No logs yet.';
+      // Logs - store text for Copy button
+      const logsText=(d.logs||[]).join('\n')||'No logs yet.';
+      lastLogsText = logsText;
+      document.getElementById('logsBox').textContent = logsText;
       setMsg(`Synced at ${new Date().toLocaleTimeString()} • ${d.network} • 24/7 • Sell Fast V6 • No Dip • 10m FAST • Cooldown 15m FIXED • SL -0.8% • Trail +1.0% / -0.4% • Auto Daily Loss $${Number(d.config.maxDailyLossUsdt||0).toFixed(2)} (8%)`);
     }catch(e){ setMsg(e.message, true); }
   }
