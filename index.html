@@ -1,72 +1,89 @@
 <!DOCTYPE html>
 <html lang="en"><head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>SOL Bot - Admin</title>
   <style>
-    * { box-sizing: border-box; }
+    * { box-sizing: border-box; max-width: 100%; }
     :root { --bg:#070a12; --card:#121826; --card2:#0e1420; --line:#1f2a3d; --txt:#eef2f7; --muted:#94a3b8; --green:#22c55e; --red:#ef4444; --amber:#f59e0b; --blue:#3b82f6; --violet:#8b5cf6; }
-    body { margin:0; background:radial-gradient(600px 300px at 20% 0%, #1e293b 0%, transparent 60%), radial-gradient(500px 300px at 90% 10%, #312e81 0%, transparent 60%), var(--bg); color:var(--txt); font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; padding:14px; min-height:100vh; }
-    .wrap { max-width:1060px; margin:0 auto; }
-    .top { display:flex; justify-content:space-between; align-items:flex-start; gap:12px; flex-wrap:wrap; margin:6px 2px 14px; }
-    .top h1 { margin:0; font-size:1.55rem; letter-spacing:-0.02em; line-height:1.1; }
+    html, body { overflow-x: hidden; width: 100%; }
+    body { margin:0; background:radial-gradient(600px 300px at 20% 0%, #1e293b 0%, transparent 60%), radial-gradient(500px 300px at 90% 10%, #312e81 0%, transparent 60%), var(--bg); color:var(--txt); font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; padding:10px; min-height:100vh; }
+    .wrap { max-width:1060px; width:100%; margin:0 auto; overflow-x:hidden; }
+    .top { display:flex; justify-content:space-between; align-items:flex-start; gap:10px; flex-wrap:wrap; margin:6px 2px 14px; }
+    .top h1 { margin:0; font-size:1.35rem; letter-spacing:-0.02em; line-height:1.1; word-break:break-word; }
     .top h1 span { background:linear-gradient(90deg,#22c55e,#a3e635); -webkit-background-clip:text; background-clip:text; color:transparent; }
-    .top p { margin:6px 0 0; color:var(--muted); font-size:0.85rem; }
-    .pill { display:inline-flex; align-items:center; gap:7px; background:#0f172a; border:1px solid var(--line); padding:7px 11px; border-radius:999px; font-size:0.8rem; font-weight:700; }
-    .dot { width:8px; height:8px; border-radius:50%; background:var(--green); box-shadow:0 0 0 4px rgba(34,197,94,.18); animation:pulse 1.6s infinite; }
+    .top p { margin:6px 0 0; color:var(--muted); font-size:0.82rem; line-height:1.4; }
+    .pill { display:inline-flex; align-items:center; gap:7px; background:#0f172a; border:1px solid var(--line); padding:7px 11px; border-radius:999px; font-size:0.78rem; font-weight:700; max-width:100%; flex-wrap:wrap; }
+    .dot { width:8px; height:8px; border-radius:50%; background:var(--green); box-shadow:0 0 0 4px rgba(34,197,94,.18); animation:pulse 1.6s infinite; flex-shrink:0; }
     .dot.paused { background:var(--amber); box-shadow:0 0 0 4px rgba(245,158,11,.18); }
     @keyframes pulse { 0%{transform:scale(1)} 50%{transform:scale(1.25)} 100%{transform:scale(1)} }
-    .card { background:linear-gradient(180deg, rgba(255,255,255,.04), rgba(255,255,255,.01)), var(--card); border:1px solid var(--line); border-radius:18px; padding:16px; margin-bottom:14px; box-shadow:0 10px 30px rgba(0,0,0,.25); }
-    .card h3 { margin:0 0 12px; font-size:0.95rem; }
-    .card .sub { color:var(--muted); font-size:0.82rem; margin:-6px 0 12px; }
+    .card { background:linear-gradient(180deg, rgba(255,255,255,.04), rgba(255,255,255,.01)), var(--card); border:1px solid var(--line); border-radius:18px; padding:14px; margin-bottom:12px; box-shadow:0 10px 30px rgba(0,0,0,.25); overflow:hidden; width:100%; }
+    .card h3 { margin:0 0 12px; font-size:0.95rem; line-height:1.3; word-break:break-word; }
+    .card .sub { color:var(--muted); font-size:0.82rem; margin:-6px 0 12px; line-height:1.4; word-break:break-word; }
     .connect { display:grid; grid-template-columns:1.4fr 1fr auto; gap:10px; }
-    @media(max-width:700px){ .connect{grid-template-columns:1fr} }
-    input, select { width:100%; padding:11px 12px; border-radius:12px; border:1px solid #2b3a52; background:#080c14; color:#fff; font-size:0.9rem; outline:none; }
+    input, select { width:100%; padding:11px 12px; border-radius:12px; border:1px solid #2b3a52; background:#080c14; color:#fff; font-size:0.9rem; outline:none; min-width:0; }
     input:focus { border-color:var(--blue); }
     input:disabled { opacity:.65; cursor:not-allowed; background:#0b1220; }
-    button { border:0; cursor:pointer; padding:11px 14px; border-radius:12px; font-weight:800; font-size:0.9rem; color:#fff; transition:.15s; }
+    button { border:0; cursor:pointer; padding:11px 12px; border-radius:12px; font-weight:800; font-size:0.88rem; color:#fff; transition:.15s; min-width:0; word-break:break-word; }
     button:active{ transform:scale(.98); }
     .b-blue{ background:linear-gradient(180deg,#2563eb,#1d4ed8); } .b-green{ background:linear-gradient(180deg,#16a34a,#15803d); } .b-amber{ background:linear-gradient(180deg,#d97706,#b45309); } .b-red{ background:linear-gradient(180deg,#dc2626,#b91c1c); } .b-ghost{ background:#1e293b; border:1px solid #334155; }
     .b-violet{ background:linear-gradient(180deg,#7c3aed,#6d28d9); }
-    .controls { display:grid; grid-template-columns:repeat(4,1fr); gap:10px; }
-    @media(max-width:700px){ .controls{grid-template-columns:1fr 1fr} }
+    .controls { display:grid; grid-template-columns:repeat(4,1fr); gap:8px; }
     .config-grid { display:grid; grid-template-columns:1fr 1fr 1fr auto; gap:10px; align-items:end; margin-top:12px; }
-    @media(max-width:700px){ .config-grid{grid-template-columns:1fr 1fr} .config-grid button{grid-column:1/-1} }
-    label { display:block; font-size:0.75rem; color:var(--muted); margin-bottom:6px; font-weight:700; letter-spacing:.04em; text-transform:uppercase; }
-    .toggle { display:flex; align-items:center; gap:8px; background:#080c14; border:1px solid #2b3a52; border-radius:12px; padding:10px 12px; font-size:0.85rem; }
+    label { display:block; font-size:0.72rem; color:var(--muted); margin-bottom:6px; font-weight:700; letter-spacing:.04em; text-transform:uppercase; line-height:1.3; }
+    .toggle { display:flex; align-items:center; gap:8px; background:#080c14; border:1px solid #2b3a52; border-radius:12px; padding:10px 12px; font-size:0.85rem; flex-wrap:wrap; }
     .toggle input { width:auto; accent-color:var(--green); }
     .grid { display:grid; grid-template-columns:repeat(4,1fr); gap:10px; }
-    @media(max-width:700px){ .grid{grid-template-columns:1fr 1fr} }
-    .stat { background:var(--card2); border:1px solid #1e293b; border-radius:16px; padding:13px; position:relative; overflow:hidden; }
+    .stat { background:var(--card2); border:1px solid #1e293b; border-radius:16px; padding:12px; position:relative; overflow:hidden; min-width:0; }
     .stat::after{ content:""; position:absolute; left:0; top:0; bottom:0; width:3px; background:#334155; }
     .stat.green::after{ background:var(--green); } .stat.red::after{ background:var(--red); } .stat.violet::after{ background:var(--violet); } .stat.blue::after{ background:var(--blue); } .stat.amber::after{ background:var(--amber); }
-    .stat .l { font-size:0.72rem; color:var(--muted); font-weight:700; letter-spacing:.05em; text-transform:uppercase; }
-    .stat .v { font-size:1.18rem; font-weight:900; margin-top:5px; line-height:1.1; word-break:break-word; }
-    .stat .s { font-size:0.78rem; color:var(--muted); margin-top:4px; }
+    .stat .l { font-size:0.68rem; color:var(--muted); font-weight:700; letter-spacing:.04em; text-transform:uppercase; line-height:1.3; }
+    .stat .v { font-size:1.05rem; font-weight:900; margin-top:5px; line-height:1.2; word-break:break-word; overflow-wrap:anywhere; }
+    .stat .s { font-size:0.76rem; color:var(--muted); margin-top:4px; line-height:1.35; word-break:break-word; overflow-wrap:anywhere; }
     .win{ color:var(--green); } .loss{ color:var(--red); }
-    .pos-banner { display:flex; justify-content:space-between; gap:10px; flex-wrap:wrap; background:linear-gradient(90deg, rgba(34,197,94,.15), rgba(34,197,94,.05)); border:1px solid rgba(34,197,94,.35); border-radius:14px; padding:12px 14px; margin-bottom:12px; }
+    .pos-banner { display:flex; justify-content:space-between; gap:8px; flex-wrap:wrap; background:linear-gradient(90deg, rgba(34,197,94,.15), rgba(34,197,94,.05)); border:1px solid rgba(34,197,94,.35); border-radius:14px; padding:12px; margin-bottom:12px; word-break:break-word; overflow-wrap:anywhere; }
     .pos-banner.flat { background:rgba(148,163,184,.08); border-color:#334155; }
     .pos-banner.red { background:linear-gradient(90deg, rgba(239,68,68,.15), rgba(239,68,68,.05)); border-color:rgba(239,68,68,.35); }
     .pos-banner.amber { background:linear-gradient(90deg, rgba(245,158,11,.15), rgba(245,158,11,.05)); border-color:rgba(245,158,11,.35); }
-    .mode-banner { display:flex; justify-content:space-between; gap:10px; flex-wrap:wrap; align-items:center; border-radius:14px; padding:12px 14px; margin-bottom:12px; border:1px solid rgba(34,197,94,.35); background:linear-gradient(90deg, rgba(34,197,94,.15), rgba(34,197,94,.05)); }
-    .mode-banner .big { font-size:1.05rem; font-weight:900; }
-    .mode-banner .small { font-size:0.82rem; color:var(--muted); }
-    table { width:100%; border-collapse:collapse; font-size:0.85rem; min-width:640px; }
-    th, td { text-align:left; padding:9px 8px; border-bottom:1px solid #1e293b; white-space:nowrap; }
-    th { color:var(--muted); font-size:0.72rem; letter-spacing:.06em; text-transform:uppercase; }
-    .badge { padding:4px 8px; border-radius:999px; font-size:0.75rem; font-weight:800; }
+    .mode-banner { display:flex; justify-content:space-between; gap:8px; flex-wrap:wrap; align-items:center; border-radius:14px; padding:12px; margin-bottom:12px; border:1px solid rgba(34,197,94,.35); background:linear-gradient(90deg, rgba(34,197,94,.15), rgba(34,197,94,.05)); }
+    .mode-banner .big { font-size:0.98rem; font-weight:900; line-height:1.3; word-break:break-word; }
+    .mode-banner .small { font-size:0.8rem; color:var(--muted); line-height:1.4; word-break:break-word; }
+    .table-wrap { overflow-x:auto; width:100%; -webkit-overflow-scrolling:touch; }
+    table { width:100%; border-collapse:collapse; font-size:0.82rem; }
+    th, td { text-align:left; padding:8px 6px; border-bottom:1px solid #1e293b; white-space:normal; word-break:break-word; overflow-wrap:anywhere; }
+    th { color:var(--muted); font-size:0.68rem; letter-spacing:.04em; text-transform:uppercase; }
+    .badge { padding:4px 8px; border-radius:999px; font-size:0.72rem; font-weight:800; white-space:normal; display:inline-block; word-break:break-word; }
     .badge.win{ background:rgba(34,197,94,.15); color:#4ade80; } .badge.loss{ background:rgba(239,68,68,.15); color:#f87171; } .badge.amber{ background:rgba(245,158,11,.15); color:#fbbf24; } .badge.grey{ background:rgba(148,163,184,.15); color:#cbd5e1; }
-    .logs { background:#05070c; border:1px solid #1e293b; border-radius:12px; padding:12px; max-height:260px; overflow-y:auto; font-family:ui-monospace, monospace; font-size:0.78rem; line-height:1.5; white-space:pre-wrap; word-break:break-word; }
-    .msg { font-size:0.85rem; margin-top:10px; color:#93c5fd; min-height:18px; }
-    .row2 { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
-    @media(max-width:800px){ .row2{grid-template-columns:1fr} }
-    .report-box { background:var(--card2); border:1px solid #1e293b; border-radius:14px; padding:13px; }
-    .report-total { font-size:1.5rem; font-weight:900; margin:6px 0 2px; }
+    .logs { background:#05070c; border:1px solid #1e293b; border-radius:12px; padding:12px; max-height:260px; overflow-y:auto; overflow-x:hidden; font-family:ui-monospace, monospace; font-size:0.76rem; line-height:1.5; white-space:pre-wrap; word-break:break-word; overflow-wrap:anywhere; }
+    .msg { font-size:0.85rem; margin-top:10px; color:#93c5fd; min-height:18px; word-break:break-word; overflow-wrap:anywhere; }
+    .row2 { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+    .report-box { background:var(--card2); border:1px solid #1e293b; border-radius:14px; padding:13px; overflow:hidden; }
+    .report-total { font-size:1.4rem; font-weight:900; margin:6px 0 2px; word-break:break-word; }
     .logs-head { display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; margin:0 0 8px; }
     .logs-head h3 { margin:0; }
     .logs-actions { display:flex; gap:8px; flex-wrap:wrap; }
     .logs-actions button { padding:8px 12px; font-size:0.82rem; }
     .copy-ok { color:#4ade80 !important; }
+    @media(max-width:800px){ .row2{grid-template-columns:1fr} .grid{grid-template-columns:1fr 1fr} }
+    @media(max-width:700px){
+      body{ padding:8px; }
+      .card{ padding:12px; border-radius:16px; }
+      .connect{grid-template-columns:1fr}
+      .connect button{ width:100%; }
+      .controls{grid-template-columns:1fr 1fr}
+      .config-grid{grid-template-columns:1fr 1fr} .config-grid button{grid-column:1/-1; width:100%;}
+      .top h1{ font-size:1.25rem; }
+      table{ font-size:0.78rem; min-width:0; }
+      th, td{ padding:7px 4px; }
+    }
+    @media(max-width:480px){
+      .grid{grid-template-columns:1fr}
+      .controls{grid-template-columns:1fr 1fr}
+      .stat .v{ font-size:1rem; }
+      .report-total{ font-size:1.2rem; }
+      .mode-banner .big{ font-size:0.92rem; }
+      #trailDistCard, #trailStatusCard, #lpCoverCard{ grid-column:span 1 !important; }
+    }
   </style>
 </head>
 <body>
@@ -74,7 +91,7 @@
   <div class="top">
     <div>
       <h1>SOL/USDT <span>Bot Console</span></h1>
-      <p>Live control • Binance Testnet • Lagos (WAT) • 24/7 - No Sleep • Auto-refresh 15s • V7 • Cheap Rebuy $0.05-$0.20 cheaper • No 10m Trend • Cooldown 15m FIXED</p>
+      <p>Live control • Binance Testnet • Lagos (WAT) • 24/7 - No Sleep • Auto-refresh 15s • V7 • Smart 10m • SL -1.0% • Trail +0.8% / -0.4% • Cooldown 15m FIXED</p>
     </div>
     <div class="pill"><span id="liveDot" class="dot"></span><span id="pillStatus">Not connected</span></div>
   </div>
@@ -103,41 +120,38 @@
       <div><label>Bounce Filter</label><div class="toggle"><input id="bounceInput" type="checkbox" checked /> <span>Require bounce tick</span></div></div>
       <button class="b-blue" onclick="updateConfig()">Save Amount & Risk</button>
     </div>
-    <div class="sub" style="margin:10px 0 0;">V7 • CHEAP REBUY • Buy only if $0.05-$0.20 cheaper than last sell • NEVER buy higher • Bounce + Cheap Rebuy • TP +2.2% • SL -0.8% • Trail Start +1.0% • Trail Pullback -0.4% • 1 TP Win (+$0.110) covers 2.0 Losses (-$0.055) • Cooldown 15m FIXED after EVERY sell (win or loss) • NO 10m trend • 30s poll • Max 4 losses in a row • Unlimited trades 24/7</div>
+    <div class="sub" style="margin:10px 0 0;">V7 • SMART 10m • Buy on Bounce + Smart 10m Trend (4 checks) • TP +2.2% • SL -1.0% • Trail Start +0.8% • Trail Pullback -0.4% • 1 TP Win (+$0.110) covers 1.6 Losses (-$0.066) • Cooldown 15m FIXED after EVERY sell (win or loss) • 30s poll • Max 4 losses in a row • Unlimited trades 24/7</div>
   </div>
 
-  <!-- V7: CHEAP REBUY BANNER -->
-  <div class="mode-banner"><span class="big" id="modeTitle">🟢 MODE: CHEAP REBUY - NO TREND</span><span class="small" id="modeSub">Buy only $0.05-$0.20 cheaper than last sell</span></div>
+  <div class="mode-banner"><span class="big" id="modeTitle">🟢 MODE: 10m SMART - 4 Checks</span><span class="small" id="modeSub">Price must be +0.05% to +0.8% above 10m avg, avg rising, last steps up</span></div>
 
   <div id="posBanner" class="pos-banner flat"><span>No open position</span><span>-</span></div>
 
-  <!-- V7 NEW: CHEAP REBUY - NEXT BUY WINDOW -->
+  <!-- V7 NEW: SMART 10m - TREND CHECK -->
   <div class="card">
-    <h3>💲 Cheap Rebuy - Next Buy Window <span class="badge grey" id="rebuyBadge">WAITING</span></h3>
-    <div class="sub" id="rebuyHeadline">Bot will ONLY buy if price is $0.05 to $0.20 cheaper than last sell. It will never buy higher.</div>
+    <h3>📈 Smart 10m - Trend Check <span class="badge grey" id="trendBadge">WAITING</span></h3>
+    <div class="sub" id="trendHeadline">All 4 checks must pass for a buy. Check logs for which check blocked.</div>
     <div class="grid">
-      <div class="stat blue"><div class="l">Last Sell Price</div><div class="v" id="rebuyLastSell">-</div><div class="s" id="rebuyLastSellSub">-</div></div>
-      <div class="stat green"><div class="l">Buy Window - Cheapest Allowed</div><div class="v" id="rebuyMin">-</div><div class="s">Last sell - $0.20</div></div>
-      <div class="stat violet"><div class="l">Buy Window - Most Expensive Allowed</div><div class="v" id="rebuyMax">-</div><div class="s">Last sell - $0.05</div></div>
-      <div class="stat" id="rebuyNowCard"><div class="l">Live Price vs Window</div><div class="v" id="rebuyNow" style="font-size:1rem;">-</div><div class="s" id="rebuyNowSub">-</div></div>
+      <div class="stat blue"><div class="l">10m Average</div><div class="v" id="trendAvg">-</div><div class="s">Last 20 polls, 30s each</div></div>
+      <div class="stat green"><div class="l">Edge - Price vs Avg</div><div class="v" id="trendEdge">-</div><div class="s">Need +0.05% to +0.8% above avg</div></div>
+      <div class="stat violet"><div class="l">Check 1 + 2 - Edge OK?</div><div class="v" id="trendEdgeOk" style="font-size:1rem;">-</div><div class="s" id="trendEdgeSub">Not too flat, not chasing top</div></div>
+      <div class="stat" id="trendNowCard"><div class="l">Check 3 + 4 - Momentum + Short-term</div><div class="v" id="trendNow" style="font-size:1rem;">-</div><div class="s" id="trendNowSub">Avg must be rising, last steps must be up</div></div>
     </div>
   </div>
 
-  <!-- TRAILING - EACH TRADE AMOUNTS - ALWAYS VISIBLE -->
   <div class="card">
     <h3>🎯 Trailing - Each Trade Amounts <span class="badge grey" id="trailBadge">NO POSITION</span></h3>
     <div class="sub" id="trailHeadline">Shows exact $ for THIS trade - when trailing starts, what you get if it sells there</div>
     <div class="grid">
-      <div class="stat blue" id="trailStartCard"><div class="l">Trail Start Price (+1.0%)</div><div class="v" id="trailStartPrice">-</div><div class="s" id="trailStartProfit">-</div></div>
+      <div class="stat blue" id="trailStartCard"><div class="l">Trail Start Price (+0.8%)</div><div class="v" id="trailStartPrice">-</div><div class="s" id="trailStartProfit">-</div></div>
       <div class="stat violet" id="trailStopCard"><div class="l">Live Trail Stop (-0.4% from Peak)</div><div class="v" id="trailStopPrice">-</div><div class="s" id="trailStopProfit">-</div></div>
       <div class="stat green"><div class="l">Hard TP (+2.2%)</div><div class="v" id="trailTpPrice">-</div><div class="s" id="trailTpProfit">Sell here = +$0.110 net on $5.50</div></div>
-      <div class="stat red"><div class="l">Hard SL (-0.8%)</div><div class="v" id="trailSlPrice">-</div><div class="s" id="trailSlProfit">Sell here = -$0.055 net on $5.50</div></div>
+      <div class="stat red"><div class="l">Hard SL (-1.0%)</div><div class="v" id="trailSlPrice">-</div><div class="s" id="trailSlProfit">Sell here = -$0.066 net on $5.50</div></div>
       <div class="stat" id="trailDistCard" style="grid-column:span 2;"><div class="l">Distance To Trail Start</div><div class="v" id="trailDist" style="font-size:1rem;">-</div><div class="s" id="trailDistSub">-</div></div>
-      <div class="stat" id="trailStatusCard" style="grid-column:span 2;"><div class="l">Trailing Status</div><div class="v" id="trailStatus" style="font-size:1rem;">-</div><div class="s" id="trailStatusSub">Trail starts at +1.0%, then follows peak down -0.4%</div></div>
+      <div class="stat" id="trailStatusCard" style="grid-column:span 2;"><div class="l">Trailing Status</div><div class="v" id="trailStatus" style="font-size:1rem;">-</div><div class="s" id="trailStatusSub">Trail starts at +0.8%, then follows peak down -0.4%</div></div>
     </div>
   </div>
 
-  <!-- LIVE PROFIT -->
   <div class="card">
     <h3>💰 Live Profit - <span id="lpStatus">Waiting to Buy...</span> <span class="badge grey" id="lpPanicBadge">WAITING</span></h3>
     <div class="sub">Only active when bot has bought • Updates every 15s • Helps you decide when to press Panic Sell • Does not trade by itself</div>
@@ -147,13 +161,12 @@
       <div class="stat" id="lpNetCard"><div class="l">Net Live Profit (After Fees)</div><div class="v" id="lpNet">-</div><div class="s" id="lpNetPct">-</div></div>
       <div class="stat" id="lpTotalCard"><div class="l">Total Amount % - $5.50 Now Worth</div><div class="v" id="lpTotal">-</div><div class="s" id="lpTotalPct">-</div></div>
       <div class="stat" id="lpDayCard"><div class="l">Today Total (Closed + Live)</div><div class="v" id="lpDay">-</div><div class="s" id="lpDayStatus">-</div></div>
-      <div class="stat" id="lpSlCard"><div class="l">Distance To Auto SL (-0.8%)</div><div class="v" id="lpSl">-</div><div class="s" id="lpSlDetail">-</div></div>
+      <div class="stat" id="lpSlCard"><div class="l">Distance To Auto SL (-1.0%)</div><div class="v" id="lpSl">-</div><div class="s" id="lpSlDetail">-</div></div>
       <div class="stat" id="lpCoverCard" style="grid-column:span 2;"><div class="l">Price To Cover Fees / Day Loss</div><div class="v" id="lpCover" style="font-size:1rem;">-</div><div class="s" id="lpDetail">-</div></div>
-      <div class="stat" id="lpPanicCard"><div class="l">Panic Helper</div><div class="v" id="lpPanicText" style="font-size:1rem;">-</div><div class="s">🟢 HOLD = in profit &nbsp; 🟡 WATCH = small loss, far from SL &nbsp; 🔴 THINK PANIC = close to SL (-0.8%)</div></div>
+      <div class="stat" id="lpPanicCard"><div class="l">Panic Helper</div><div class="v" id="lpPanicText" style="font-size:1rem;">-</div><div class="s">🟢 HOLD = in profit &nbsp; 🟡 WATCH = small loss, far from SL &nbsp; 🔴 THINK PANIC = close to SL (-1.0%)</div></div>
     </div>
   </div>
 
-  <!-- REAL ACCOUNT BALANCE -->
   <div class="card">
     <h3>🏦 Real Account Balance <span class="badge grey" id="balNet">-</span></h3>
     <div class="sub" id="balNote">Read only - just display, does not move money, does not change trade amount</div>
@@ -168,18 +181,18 @@
   <div class="card">
     <h3>📊 Live Snapshot</h3>
     <div class="grid">
-      <div class="stat blue"><div class="l">SOL Price</div><div class="v" id="mPrice">-</div><div class="s" id="mAvg">Last sell: -</div></div>
-      <div class="stat violet"><div class="l">Buy Trigger - Cheap Rebuy</div><div class="v" id="mBuyTarget">-</div><div class="s" id="mRef">Ref: -</div></div>
-      <div class="stat green"><div class="l">Strategy - V7</div><div class="v" id="mAdaptive">CHEAP REBUY</div><div class="s" id="mAdaptiveSub">Last trade: -</div></div>
+      <div class="stat blue"><div class="l">SOL Price</div><div class="v" id="mPrice">-</div><div class="s" id="mAvg">Avg (10m): -</div></div>
+      <div class="stat violet"><div class="l">Buy Trigger - Bounce + Smart 10m</div><div class="v" id="mBuyTarget">Bounce + Smart 10m</div><div class="s" id="mRef">Ref: -</div></div>
+      <div class="stat green"><div class="l">Strategy - V7</div><div class="v" id="mAdaptive">10m SMART</div><div class="s" id="mAdaptiveSub">Last trade: -</div></div>
       <div class="stat"><div class="l">Trade Size - Hybrid</div><div class="v" id="mTradeAmt">-</div><div class="s">min(Dashboard, Free x 0.99)</div></div>
       <div class="stat"><div class="l">Trades Today</div><div class="v" id="mTrades">-</div><div class="s" id="mWL">W:0 L:0</div></div>
       <div class="stat" id="pnlCard"><div class="l">Daily Net PnL</div><div class="v" id="mPnl">-</div><div class="s" id="mCooldown">Cooldown: -</div></div>
       <div class="stat"><div class="l">In Position</div><div class="v" id="mPos">-</div><div class="s" id="mEntry">Entry: -</div></div>
       <div class="stat"><div class="l">Peak / Trail</div><div class="v" id="mTrail">-</div><div class="s" id="mTrailSub">-</div></div>
-      <div class="stat"><div class="l">Hard TP / SL</div><div class="v" id="mTPSL">-</div><div class="s">+2.2% / -0.8% from ACTUAL fill • Trail +1.0% / -0.4%</div></div>
+      <div class="stat"><div class="l">Hard TP / SL</div><div class="v" id="mTPSL">-</div><div class="s">+2.2% / -1.0% from ACTUAL fill • Trail +0.8% / -0.4%</div></div>
       <div class="stat amber"><div class="l">Cooldown - FIXED 15m</div><div class="v" id="mCooldownBig">-</div><div class="s">After EVERY sell - win or loss</div></div>
     </div>
-    <div class="sub" style="margin:10px 0 0;" id="autoLossLine">Auto Daily Loss Limit: - • Strategy: Cheap Rebuy $0.05-$0.20 cheaper, NO trend</div>
+    <div class="sub" style="margin:10px 0 0;" id="autoLossLine">Auto Daily Loss Limit: - • Strategy: Smart 10m, SL -1.0%, Trail +0.8% / -0.4%</div>
   </div>
 
   <div class="row2">
@@ -208,14 +221,14 @@
   <div class="card">
     <h3>📈 Weekly Breakdown</h3>
     <div class="sub">Day-by-day PnL - last 7 days</div>
-    <div style="overflow-x:auto;"><table><thead><tr><th>Date</th><th>Trades</th><th>Wins</th><th>Losses</th><th>Total PnL</th></tr></thead><tbody id="weeklyBody"><tr><td colspan="5">Connect to load weekly report.</td></tr></tbody></table></div>
+    <div class="table-wrap"><table><thead><tr><th>Date</th><th>Trades</th><th>Wins</th><th>Losses</th><th>Total PnL</th></tr></thead><tbody id="weeklyBody"><tr><td colspan="5">Connect to load weekly report.</td></tr></tbody></table></div>
   </div>
 
   <div class="row2">
     <div class="card">
       <h3>🧾 Trade Journal</h3>
       <div class="sub">From Neon DB - last 50 trades</div>
-      <div style="overflow-x:auto;"><table><thead><tr><th>#</th><th>Date</th><th>Entry</th><th>Exit</th><th>Qty</th><th>PnL</th><th>Result</th><th>Reason</th></tr></thead><tbody id="tradesBody"><tr><td colspan="8">Connect to load trades.</td></tr></tbody></table></div>
+      <div class="table-wrap"><table><thead><tr><th>#</th><th>Date</th><th>Entry</th><th>Exit</th><th>Qty</th><th>PnL</th><th>Result</th><th>Reason</th></tr></thead><tbody id="tradesBody"><tr><td colspan="8">Connect to load trades.</td></tr></tbody></table></div>
     </div>
     <div class="card">
       <div class="logs-head">
@@ -300,7 +313,7 @@
   }
   function fallbackTrailing(entry, qty, peak, active, now){
     if(!entry) return null;
-    const trailStart = entry * 1.01;
+    const trailStart = entry * 1.008;
     const trailStop = active ? peak * 0.996 : null;
     const netAt = (p)=>{ const g=(p-entry)*qty; const f=(entry*qty+p*qty)*0.001; return g-f; };
     return { trailStartPrice: trailStart, trailStartProfitNet: netAt(trailStart), trailingStopPrice: trailStop, trailingStopProfitNet: trailStop?netAt(trailStop):null, trailingActive: !!active, distanceToTrailStartPercent: ((trailStart-now)/entry)*100 };
@@ -311,65 +324,55 @@
       const d=await apiFetch('/api/admin/dashboard');
       const pill=document.getElementById('pillStatus');
       const dot=document.getElementById('liveDot');
-      pill.textContent = `${d.status} • ${d.network==='BINANCE_LIVE'?'LIVE': d.network==='BINANCE_TESTNET'?'TESTNET':d.network} • ${d.market.dateWAT||''} • 24/7 • V7 • Cheap Rebuy • Cooldown 15m`;
+      pill.textContent = `${d.status} • ${d.network==='BINANCE_LIVE'?'LIVE': d.network==='BINANCE_TESTNET'?'TESTNET':d.network} • ${d.market.dateWAT||''} • 24/7 • V7 • Smart 10m • Cooldown 15m`;
       dot.className = 'dot ' + (d.status==='RUNNING' ? '' : 'paused');
-
-      // V7: Cheap Rebuy banner + box
-      const lastSell = d.market.lastSellPrice ?? d.market.referencePrice ?? null;
-      const buyMin = d.market.buyWindowMin ?? (lastSell ? Number(lastSell) - 0.20 : null);
-      const buyMax = d.market.buyWindowMax ?? (lastSell ? Number(lastSell) - 0.05 : null);
       const livePrice = d.market.lastPrice;
+      const avg10m = d.market.rollingAvg10m ?? d.market.rollingAvg;
+      const edgePct = (livePrice != null && avg10m) ? ((livePrice - avg10m) / avg10m * 100) : null;
+      const edgeOk = edgePct != null && edgePct >= 0.05 && edgePct <= 0.8;
 
-      document.getElementById('modeTitle').textContent = '🟢 MODE: CHEAP REBUY - NO TREND';
-      document.getElementById('modeSub').textContent = lastSell
-        ? `Last sell: ${fmt(lastSell)} • Next buy only between ${fmt(buyMin)} and ${fmt(buyMax)} • Last trade: ${d.config.lastTradeOutcome || 'None yet'}`
-        : `No last sell yet - first trade is a fresh buy • Last trade: ${d.config.lastTradeOutcome || 'None yet'}`;
-      document.getElementById('mAdaptive').textContent = 'CHEAP REBUY';
-      document.getElementById('mAdaptiveSub').textContent = 'Last trade: ' + (d.config.lastTradeOutcome || 'None yet') + ' • No 10m trend';
+      document.getElementById('modeTitle').textContent = '🟢 MODE: 10m SMART - 4 Checks';
+      document.getElementById('modeSub').textContent = avg10m
+        ? `Price ${fmt(livePrice)} vs 10m avg ${fmt(avg10m)} = ${edgePct != null ? (edgePct >= 0 ? '+' : '') + edgePct.toFixed(3) + '%' : '-'} • Last trade: ${d.config.lastTradeOutcome || 'None yet'}`
+        : `Waiting for 10m data • Last trade: ${d.config.lastTradeOutcome || 'None yet'}`;
+      document.getElementById('mAdaptive').textContent = '10m SMART';
+      document.getElementById('mAdaptiveSub').textContent = 'Last trade: ' + (d.config.lastTradeOutcome || 'None yet') + ' • 4 checks';
 
-      // Cheap Rebuy box
-      const rebuyBadge = document.getElementById('rebuyBadge');
+      // Smart 10m box
+      const trendBadge = document.getElementById('trendBadge');
       if(d.position.inPosition){
-        rebuyBadge.textContent = 'IN POSITION - WAITING TO SELL'; rebuyBadge.className = 'badge win';
-        document.getElementById('rebuyHeadline').textContent = 'Holding - cheap rebuy will apply after this sell.';
-      } else if(!lastSell){
-        rebuyBadge.textContent = 'FIRST TRADE - NO LAST SELL'; rebuyBadge.className = 'badge grey';
-        document.getElementById('rebuyHeadline').textContent = 'No last sell yet - next buy is a fresh first trade, no cheap check needed.';
-      } else if(livePrice != null && buyMin != null && buyMax != null && livePrice >= buyMin && livePrice <= buyMax){
-        rebuyBadge.textContent = '✅ IN BUY WINDOW'; rebuyBadge.className = 'badge win';
-        document.getElementById('rebuyHeadline').textContent = 'Price is inside the buy window - bot can buy if bounce confirms (and cooldown is over).';
+        trendBadge.textContent = 'IN POSITION'; trendBadge.className = 'badge win';
+        document.getElementById('trendHeadline').textContent = 'Holding - trend check applies to next buy after sell.';
+      } else if(edgePct == null){
+        trendBadge.textContent = 'WAITING FOR DATA'; trendBadge.className = 'badge grey';
+        document.getElementById('trendHeadline').textContent = 'Need at least 10 polls (5 min) to build 10m average.';
+      } else if(edgeOk){
+        trendBadge.textContent = '✅ EDGE OK (1+2 PASS)'; trendBadge.className = 'badge win';
+        document.getElementById('trendHeadline').textContent = 'Edge is inside +0.05% to +0.8% - checks 1 and 2 pass. Check logs for checks 3 and 4.';
+      } else if(edgePct < 0.05){
+        trendBadge.textContent = '⏳ EDGE TOO SMALL / BELOW'; trendBadge.className = 'badge amber';
+        document.getElementById('trendHeadline').textContent = 'Price is too close to or below avg - flat trend, bot waiting. See logs [1/4].';
       } else {
-        rebuyBadge.textContent = '⏳ OUTSIDE BUY WINDOW'; rebuyBadge.className = 'badge amber';
-        document.getElementById('rebuyHeadline').textContent = 'Price is outside the buy window - bot is waiting, it will NOT chase higher.';
+        trendBadge.textContent = '⏳ TOO EXTENDED'; trendBadge.className = 'badge amber';
+        document.getElementById('trendHeadline').textContent = 'Price is too far above avg - chasing top, bot waiting for pullback. See logs [2/4].';
       }
-      document.getElementById('rebuyLastSell').textContent = fmt(lastSell);
-      document.getElementById('rebuyLastSellSub').textContent = lastSell ? 'Last sell - this is the anchor for next buy' : 'No sell yet';
-      document.getElementById('rebuyMin').textContent = fmt(buyMin);
-      document.getElementById('rebuyMax').textContent = fmt(buyMax);
-      if(livePrice != null && lastSell != null){
-        const discount = Number(lastSell) - Number(livePrice);
-        const inWindow = discount >= 0.05 && discount <= 0.20;
-        document.getElementById('rebuyNow').textContent = `Live ${fmt(livePrice)} • ${discount >= 0 ? '$' + discount.toFixed(4) + ' cheaper' : '$' + Math.abs(discount).toFixed(4) + ' MORE EXPENSIVE'}`;
-        document.getElementById('rebuyNow').className = 'v ' + (inWindow ? 'win' : 'loss');
-        document.getElementById('rebuyNowSub').textContent = inWindow
-          ? '✅ Inside window - cheap enough to buy'
-          : discount < 0.05
-            ? '❌ Too expensive / not cheap enough - need at least $0.05 cheaper'
-            : '❌ Too cheap - need price to come back up into window';
-        document.getElementById('rebuyNowCard').className = 'stat ' + (inWindow ? 'green' : 'amber');
-      } else {
-        document.getElementById('rebuyNow').textContent = '-';
-        document.getElementById('rebuyNowSub').textContent = 'Waiting for price';
-      }
+      document.getElementById('trendAvg').textContent = fmt(avg10m);
+      document.getElementById('trendEdge').textContent = edgePct == null ? '-' : (edgePct >= 0 ? '+' : '') + edgePct.toFixed(3) + '%';
+      document.getElementById('trendEdge').className = 'v ' + (edgeOk ? 'win' : 'loss');
+      document.getElementById('trendEdgeOk').textContent = edgePct == null ? '-' : edgeOk ? '✅ PASS' : '❌ BLOCKED';
+      document.getElementById('trendEdgeOk').className = 'v ' + (edgeOk ? 'win' : 'loss');
+      document.getElementById('trendEdgeSub').textContent = edgePct == null ? 'Waiting' : edgePct < 0.05 ? `Too small: ${edgePct.toFixed(3)}% < +0.05%` : edgePct > 0.8 ? `Too high: ${edgePct.toFixed(3)}% > +0.8%` : `Good: ${edgePct.toFixed(3)}% inside window`;
+      document.getElementById('trendNow').textContent = d.position.inPosition ? 'Holding - no buy check now' : 'See Logs for 3 + 4';
+      document.getElementById('trendNowSub').textContent = 'Log will say [3/4 Avg not rising] or [4/4 Short-term falling] if blocked, or PASSED if all 4 pass';
+      document.getElementById('trendNowCard').className = 'stat ' + (edgeOk ? 'green' : 'amber');
 
       document.getElementById('mPrice').textContent = fmt(d.market.lastPrice);
-      document.getElementById('mAvg').textContent = 'Last sell: ' + fmt(lastSell);
-      document.getElementById('mBuyTarget').textContent = (buyMin != null && buyMax != null) ? `${fmt(buyMin)} - ${fmt(buyMax)}` : 'First trade';
-      document.getElementById('mRef').textContent = 'Ref / Last sell: ' + fmt(lastSell);
+      document.getElementById('mAvg').textContent = 'Avg (10m): ' + fmt(avg10m);
+      document.getElementById('mBuyTarget').textContent = 'Bounce + Smart 10m';
+      document.getElementById('mRef').textContent = 'Ref: ' + fmt(d.market.referencePrice);
       document.getElementById('mTradeAmt').textContent = '$' + d.config.tradeAmountUsdt;
       document.getElementById('mTrades').textContent = d.statsToday.trades;
       document.getElementById('mWL').textContent = `W:${d.statsToday.wins} L:${d.statsToday.losses} • LossStreak:${d.statsToday.consecutiveLosses} / Max 4`;
-
       const pnlEl=document.getElementById('mPnl');
       const pnlCard=document.getElementById('pnlCard');
       const pnl=Number(d.statsToday.dailyPnlUsdt||0);
@@ -379,33 +382,28 @@
       const cdLeft = d.market.cooldownUntil && d.market.cooldownUntil>Date.now() ? Math.ceil((d.market.cooldownUntil-Date.now())/60000) : 0;
       document.getElementById('mCooldown').textContent = cdLeft>0
         ? `Cooldown 15m FIXED: ${cdLeft}m left - watching, not buying`
-        : 'Cooldown: none - ready to buy if in window';
+        : 'Cooldown: none - ready to buy if Smart 10m passes';
       document.getElementById('mCooldownBig').textContent = cdLeft>0 ? cdLeft + 'm left' : 'READY';
       document.getElementById('mCooldownBig').className = 'v ' + (cdLeft>0 ? 'loss' : 'win');
-
       const inPos=d.position.inPosition;
       document.getElementById('mPos').textContent = inPos ? 'YES' : 'NO';
       document.getElementById('mPos').className = 'v ' + (inPos?'win':'');
       document.getElementById('mEntry').textContent = inPos ? `Entry (actual fill): ${fmt(d.position.entryPrice)} • Qty ${d.position.purchasedQty}` : 'Entry: -';
       document.getElementById('mTrail').textContent = inPos ? fmt(d.position.highestPriceSinceEntry) : '-';
-      document.getElementById('mTrailSub').textContent = inPos ? (d.position.trailingActive ? '● TRAILING ACTIVE - follows peak -0.4%' : '○ Waiting +1.0% to start trailing') : '-';
+      document.getElementById('mTrailSub').textContent = inPos ? (d.position.trailingActive ? '● TRAILING ACTIVE - follows peak -0.4%' : '○ Waiting +0.8% to start trailing') : '-';
       document.getElementById('mTPSL').textContent = inPos ? `${fmt(d.position.takeProfitPrice,2)} / ${fmt(d.position.stopLossPrice,2)}` : '-';
-
-      document.getElementById('autoLossLine').textContent = `V7: CHEAP REBUY • Buy only $0.05-$0.20 cheaper than last sell • Bounce only • TP +2.2% • SL -0.8% • Trail +1.0% / -0.4% • Cooldown 15m FIXED after EVERY sell • Auto Daily Loss Limit: $${Number(d.config.maxDailyLossUsdt||0).toFixed(2)} (8% of $${Number(d.config.tradeAmountUsdt||0).toFixed(2)}) • NO 10m trend • Hybrid Buy: min(Dashboard, Free x 0.99)`;
-
+      document.getElementById('autoLossLine').textContent = `V7: SMART 10m • Bounce + Smart 10m (4 checks) • TP +2.2% • SL -1.0% • Trail +0.8% / -0.4% • Cooldown 15m FIXED after EVERY sell • Auto Daily Loss Limit: $${Number(d.config.maxDailyLossUsdt||0).toFixed(2)} (8% of $${Number(d.config.tradeAmountUsdt||0).toFixed(2)}) • Hybrid Buy: min(Dashboard, Free x 0.99)`;
       const banner=document.getElementById('posBanner');
       if(inPos){
         const lpTmp = d.liveProfit;
         const isRed = lpTmp && lpTmp.panicLevel === 'RED';
         const isAmber = lpTmp && lpTmp.panicLevel === 'YELLOW';
         banner.className = 'pos-banner' + (isRed ? ' red' : isAmber ? ' amber' : '');
-        banner.innerHTML=`<span><b>Holding ${d.position.purchasedQty} SOL</b> @ ${fmt(d.position.entryPrice)} • Peak ${fmt(d.position.highestPriceSinceEntry)} • Live Net: ${lpTmp ? fmtPnl(lpTmp.netProfitUsdt) + ' (' + fmtPct(lpTmp.netPercent) + ')' : '-'}</span><span>${d.position.trailingActive?'Trailing ON - Stop: '+fmt(d.position.trailingStopPrice):'Trail waiting +1.0% - Starts at '+fmt(d.position.trailStartPrice)}</span>`;
+        banner.innerHTML=`<span><b>Holding ${d.position.purchasedQty} SOL</b> @ ${fmt(d.position.entryPrice)} • Peak ${fmt(d.position.highestPriceSinceEntry)} • Live Net: ${lpTmp ? fmtPnl(lpTmp.netProfitUsdt) + ' (' + fmtPct(lpTmp.netPercent) + ')' : '-'}</span><span>${d.position.trailingActive?'Trailing ON - Stop: '+fmt(d.position.trailingStopPrice):'Trail waiting +0.8% - Starts at '+fmt(d.position.trailStartPrice)}</span>`;
       } else {
         banner.className='pos-banner flat';
-        banner.innerHTML=`<span>No open position — waiting for Bounce + Price $0.05-$0.20 cheaper than last sell — No chasing high — Cooldown 15m after last sell</span><span>Cheap Rebuy</span>`;
+        banner.innerHTML=`<span>No open position — waiting for Bounce + Smart 10m PASS — No Dip — Cooldown 15m after last sell</span><span>Smart 10m</span>`;
       }
-
-      // TRAILING BOX
       let tr = d.trailing || (d.position && d.position.trailing) || (d.liveProfit && d.liveProfit.trailing) || null;
       if(!tr && inPos && d.position.entryPrice){
         tr = fallbackTrailing(Number(d.position.entryPrice), Number(d.position.purchasedQty||0), Number(d.position.highestPriceSinceEntry||d.position.entryPrice), !!d.position.trailingActive, Number(d.market.lastPrice||d.position.entryPrice));
@@ -420,12 +418,12 @@
         document.getElementById('trailTpPrice').textContent='-';
         document.getElementById('trailSlPrice').textContent='-';
         document.getElementById('trailDist').textContent='Waiting for next buy';
-        document.getElementById('trailDistSub').textContent='Trail will start at Entry +1.0% on next trade';
+        document.getElementById('trailDistSub').textContent='Trail will start at Entry +0.8% on next trade';
         document.getElementById('trailStatus').textContent='No position';
-        document.getElementById('trailStatusSub').textContent='Trail starts at +1.0%, then follows peak down -0.4%';
+        document.getElementById('trailStatusSub').textContent='Trail starts at +0.8%, then follows peak down -0.4%';
         document.getElementById('trailHeadline').textContent='Shows exact $ for THIS trade - when trailing starts, what you get if it sells there';
       } else {
-        badge.textContent = tr.trailingActive ? 'TRAIL ACTIVE' : 'WAITING +1.0%';
+        badge.textContent = tr.trailingActive ? 'TRAIL ACTIVE' : 'WAITING +0.8%';
         badge.className = 'badge ' + (tr.trailingActive ? 'win' : 'amber');
         document.getElementById('trailStartPrice').textContent = fmt(tr.trailStartPrice);
         document.getElementById('trailStartProfit').textContent = `If sold at Trail Start: ${fmtPnl(tr.trailStartProfitNet)} net • Gross ${fmtPnl(tr.trailStartProfitGross)}`;
@@ -451,18 +449,15 @@
           document.getElementById('trailDist').textContent = `Need +${fmt(need)} more to start trailing (${fmtPct(Math.max(0,distPct))} away)`;
           document.getElementById('trailDistSub').textContent = `Now ${fmt(d.market.lastPrice)} • Trail Starts ${fmt(tr.trailStartPrice)} • Entry ${fmt(d.position.entryPrice)}`;
           document.getElementById('trailStatus').textContent = tr.trailStartText || `Trail starts at ${fmt(tr.trailStartPrice)}`;
-          document.getElementById('trailStatusSub').textContent = 'Not trailing yet - price must go up +1.0% first';
+          document.getElementById('trailStatusSub').textContent = 'Not trailing yet - price must go up +0.8% first';
         }
         document.getElementById('trailHeadline').textContent = `Entry ${fmt(d.position.entryPrice)} • Qty ${d.position.purchasedQty} • Peak ${fmt(d.position.highestPriceSinceEntry)}`;
       }
-
       if(!isTyping()){
         document.getElementById('tradeAmountInput').value = d.config.tradeAmountUsdt;
         document.getElementById('maxLossInput').value = d.config.maxDailyLossUsdt;
         document.getElementById('bounceInput').checked = !!d.config.requireBounceTick;
       }
-
-      // LIVE PROFIT
       const lp = d.liveProfit;
       if(lp){
         document.getElementById('lpStatus').textContent = lp.statusText || (lp.status === 'HOLDING' ? 'Holding...' : 'Waiting to Buy...');
@@ -496,13 +491,11 @@
           document.getElementById('lpDetail').textContent = `Waiting • Daily Closed PnL: ${fmtPnl(lp.dailyPnlClosed)}`;
         } else {
           document.getElementById('lpSl').textContent = `$${Number(lp.distanceToSlUsdt).toFixed(4)} / ${fmtPct(lp.distanceToSlPercent)} away`;
-          document.getElementById('lpSlDetail').textContent = `Now ${fmt(lp.currentPrice)} • SL ${fmt(lp.stopLossPrice)} (-0.8%) • TP ${fmt(lp.takeProfitPrice)} (+2.2%)`;
+          document.getElementById('lpSlDetail').textContent = `Now ${fmt(lp.currentPrice)} • SL ${fmt(lp.stopLossPrice)} (-1.0%) • TP ${fmt(lp.takeProfitPrice)} (+2.2%)`;
           document.getElementById('lpCover').textContent = lp.feeCovered ? `Fees ✅ Covered • ${lp.dayLossCovered ? 'Day Loss ✅ Covered' : 'Day Loss ❌ - Price must hit ' + fmt(lp.priceToCoverDayLoss)}` : `Fees ❌ - Price must hit ${fmt(lp.priceToCoverFees)} • Day Loss - Price must hit ${fmt(lp.priceToCoverDayLoss)}`;
           document.getElementById('lpDetail').textContent = `Buy: $${Number(lp.buyValue).toFixed(4)} • Gross: $${Number(lp.grossProfitUsdt).toFixed(4)} - Fees: $${Number(lp.feesUsdt).toFixed(4)} = Net: $${Number(lp.netProfitUsdt).toFixed(4)} • + Closed Today: $${Number(lp.dailyPnlClosed).toFixed(4)} = Today Total: $${Number(lp.combinedWithDay).toFixed(4)}`;
         }
       }
-
-      // BALANCE
       const b = d.accountBalance;
       if(b){
         document.getElementById('balNet').textContent = b.network;
@@ -514,7 +507,6 @@
         document.getElementById('balTotal').textContent = '$' + Number(b.totalValueUsdt || 0).toFixed(4);
         document.getElementById('balTradeAmt').textContent = '$' + Number(d.config.tradeAmountUsdt).toFixed(2);
       }
-
       if(d.dailyReport){
         const dr=d.dailyReport;
         document.getElementById('dailyDate').textContent = dr.date || 'Today';
@@ -539,7 +531,6 @@
           wbody.innerHTML=wr.days.map(day=>`<tr><td>${day.date}</td><td>${day.trades}</td><td>${day.wins}</td><td>${day.losses}</td><td class="${day.totalPnlUsdt>=0?'win':'loss'}">${fmtPnl(day.totalPnlUsdt)}</td></tr>`).join('');
         }
       }
-
       const tbody=document.getElementById('tradesBody');
       if(!d.trades || d.trades.length===0){
         tbody.innerHTML='<tr><td colspan="8">No closed trades yet.</td></tr>';
@@ -549,7 +540,7 @@
       const logsText=(d.logs||[]).join('\n')||'No logs yet.';
       lastLogsText = logsText;
       document.getElementById('logsBox').textContent = logsText;
-      setMsg(`Synced at ${new Date().toLocaleTimeString()} • ${d.network} • 24/7 • V7 • Cheap Rebuy $0.05-$0.20 • Cooldown 15m FIXED • SL -0.8% • Trail +1.0% / -0.4% • Auto Daily Loss $${Number(d.config.maxDailyLossUsdt||0).toFixed(2)} (8%)`);
+      setMsg(`Synced at ${new Date().toLocaleTimeString()} • ${d.network} • 24/7 • V7 • Smart 10m • Cooldown 15m FIXED • SL -1.0% • Trail +0.8% / -0.4% • Auto Daily Loss $${Number(d.config.maxDailyLossUsdt||0).toFixed(2)} (8%)`);
     }catch(e){ setMsg(e.message, true); }
   }
 
