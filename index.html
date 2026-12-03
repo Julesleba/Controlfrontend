@@ -74,7 +74,7 @@
   <div class="top">
     <div>
       <h1>SOL/USDT <span>Bot Console</span></h1>
-      <p>Live control • Binance Testnet • Lagos (WAT) • 24/7 - No Sleep • Auto-refresh 15s • Sell Fast V7 • No Dip • Bounce + 10m SMART Trend • Cooldown 15m FIXED</p>
+      <p>Live control • Binance Testnet • Lagos (WAT) • 24/7 - No Sleep • Auto-refresh 15s • Sell Fast V7 • No Dip • Bounce + 10m SMART Trend + DROP GUARD -1.5% • Cooldown 15m FIXED</p>
     </div>
     <div class="pill"><span id="liveDot" class="dot"></span><span id="pillStatus">Not connected</span></div>
   </div>
@@ -103,11 +103,11 @@
       <div><label>Bounce Filter</label><div class="toggle"><input id="bounceInput" type="checkbox" checked /> <span>Require bounce tick</span></div></div>
       <button class="b-blue" onclick="updateConfig()">Save Amount & Risk</button>
     </div>
-    <div class="sub" style="margin:10px 0 0;">Sell Fast V7 • NO DIP • Buy on Bounce + 10m SMART Trend • TP +2.2% • SL -1.0% • Trail Start +0.8% • Trail Pullback -0.4% • 1 TP Win (+$0.110) covers 1.6 Losses (-$0.066) • Cooldown 15m FIXED after EVERY sell (win or loss) • Trend Filter: 10m SMART - 4 checks • Price must be +0.05% to +0.8% above 10m avg, avg rising, last steps up (last 20 polls, 30s each) • 30s poll • Max 4 losses in a row • Unlimited trades 24/7</div>
+    <div class="sub" style="margin:10px 0 0;">Sell Fast V7 • NO DIP • Buy on Bounce + 10m SMART Trend + DROP GUARD -1.5% • If price -1.5% below price 10m ago, NO BUY even if Smart 10m says buy • TP +2.2% • SL -1.0% • Trail Start +0.8% • Trail Pullback -0.4% • 1 TP Win (+$0.110) covers 1.6 Losses (-$0.066) • Cooldown 15m FIXED after EVERY sell (win or loss) • Trend Filter: 10m SMART - 4 checks • Price must be +0.05% to +0.8% above 10m avg, avg rising, last steps up (last 20 polls, 30s each) • 30s poll • Max 4 losses in a row • Unlimited trades 24/7</div>
   </div>
 
-  <!-- V7: 10m SMART BANNER -->
-  <div class="mode-banner"><span class="big" id="modeTitle">🟢 MODE: 10m SMART</span><span class="small" id="modeSub">Smart 10m - 4 checks, no more dumb 10m</span></div>
+  <!-- V7: 10m SMART + DROP GUARD BANNER -->
+  <div class="mode-banner"><span class="big" id="modeTitle">🟢 MODE: 10m SMART + DROP GUARD -1.5%</span><span class="small" id="modeSub">Smart 10m - 4 checks + Drop Guard - if crash -1.5% in 10m, no buy</span></div>
 
   <div id="posBanner" class="pos-banner flat"><span>No open position</span><span>-</span></div>
 
@@ -158,7 +158,7 @@
     <div class="grid">
       <div class="stat blue"><div class="l">SOL Price</div><div class="v" id="mPrice">-</div><div class="s" id="mAvg">Avg (10m): -</div></div>
       <div class="stat violet"><div class="l">Buy Trigger - No Dip</div><div class="v" id="mBuyTarget">No Dip</div><div class="s" id="mRef">Ref: -</div></div>
-      <div class="stat green"><div class="l">Trend Mode - V7</div><div class="v" id="mAdaptive">10m SMART</div><div class="s" id="mAdaptiveSub">Last trade: -</div></div>
+      <div class="stat green"><div class="l">Trend Mode - V7</div><div class="v" id="mAdaptive">10m SMART + DROP GUARD</div><div class="s" id="mAdaptiveSub">Last trade: -</div></div>
       <div class="stat"><div class="l">Trade Size - Hybrid</div><div class="v" id="mTradeAmt">-</div><div class="s">min(Dashboard, Free x 0.99)</div></div>
       <div class="stat"><div class="l">Trades Today</div><div class="v" id="mTrades">-</div><div class="s" id="mWL">W:0 L:0</div></div>
       <div class="stat" id="pnlCard"><div class="l">Daily Net PnL</div><div class="v" id="mPnl">-</div><div class="s" id="mCooldown">Cooldown: -</div></div>
@@ -167,7 +167,7 @@
       <div class="stat"><div class="l">Hard TP / SL</div><div class="v" id="mTPSL">-</div><div class="s">+2.2% / -1.0% from ACTUAL fill • Trail +0.8% / -0.4%</div></div>
       <div class="stat amber"><div class="l">Cooldown - FIXED 15m</div><div class="v" id="mCooldownBig">-</div><div class="s">After EVERY sell - win or loss</div></div>
     </div>
-    <div class="sub" style="margin:10px 0 0;" id="autoLossLine">Auto Daily Loss Limit: - • Trend Filter: 10m SMART</div>
+    <div class="sub" style="margin:10px 0 0;" id="autoLossLine">Auto Daily Loss Limit: - • Trend Filter: 10m SMART + DROP GUARD -1.5%</div>
   </div>
 
   <div class="row2">
@@ -263,7 +263,6 @@
   function fmtPnl(v){ const n=Number(v||0); return (n>=0?'+$':'-$')+Math.abs(n).toFixed(4); }
   function fmtPct(v){ const n=Number(v||0); return (n>=0?'+':'')+n.toFixed(2)+'%'; }
   function isTyping(){ const a=document.activeElement; return a && (a.tagName==='INPUT' || a.tagName==='SELECT' || a.tagName==='TEXTAREA'); }
-  // NEW: Copy all logs at once - works on WhatsApp mobile + PC
   async function copyLogs(){
     const text = (lastLogsText || document.getElementById('logsBox').textContent || '').trim();
     if(!text || text === 'Connect to view logs...' || text === 'No logs yet.'){
@@ -274,7 +273,6 @@
       if(navigator.clipboard && navigator.clipboard.writeText){
         await navigator.clipboard.writeText(text);
       } else {
-        // Fallback for old browsers / WebView
         const ta=document.createElement('textarea');
         ta.value=text; ta.style.position='fixed'; ta.style.opacity='0';
         document.body.appendChild(ta); ta.select();
@@ -288,7 +286,6 @@
       setCopyMsg('Copy blocked by browser - long-press the logs box, Select All, Copy.', false);
     }
   }
-  // Fallback if backend is old: compute trailing locally from entry - V7: +0.8%
   function fallbackTrailing(entry, qty, peak, active, now){
     if(!entry) return null;
     const trailStart = entry * 1.008;
@@ -302,18 +299,25 @@
       const d=await apiFetch('/api/admin/dashboard');
       const pill=document.getElementById('pillStatus');
       const dot=document.getElementById('liveDot');
-      pill.textContent = `${d.status} • ${d.network==='BINANCE_LIVE'?'LIVE': d.network==='BINANCE_TESTNET'?'TESTNET':d.network} • ${d.market.dateWAT||''} • 24/7 • Sell Fast V7 • No Dip • 10m SMART • Cooldown 15m`;
+      pill.textContent = `${d.status} • ${d.network==='BINANCE_LIVE'?'LIVE': d.network==='BINANCE_TESTNET'?'TESTNET':d.network} • ${d.market.dateWAT||''} • 24/7 • Sell Fast V7 • No Dip • 10m SMART + DROP GUARD -1.5% • Cooldown 15m`;
       dot.className = 'dot ' + (d.status==='RUNNING' ? '' : 'paused');
 
-      document.getElementById('modeTitle').textContent = '🟢 MODE: 10m SMART - 4 Checks';
-      document.getElementById('modeSub').textContent = `Last trade: ${d.config.lastTradeOutcome || 'None yet / New day'} • Bot buys if price +0.05% to +0.8% above 10m avg (${fmt(d.market.rollingAvg10m)}), avg rising, last steps up • Cooldown 15m after every sell`;
-      document.getElementById('mAdaptive').textContent = '10m SMART';
-      document.getElementById('mAdaptiveSub').textContent = 'Last trade: ' + (d.config.lastTradeOutcome || 'None yet');
+      // DROP GUARD - from new backend: d.dropGuard or d.market.dropGuard
+      const dg = d.dropGuard || (d.market && d.market.dropGuard) || null;
+      const dgPct = dg ? Number(dg.dropPct) : (d.market && d.market.dropPct10m != null ? Number(d.market.dropPct10m) : null);
+      const dgBlocked = dg ? !!dg.blocked : (dgPct != null ? dgPct < -1.5 : false);
+      const dgPrice10mAgo = dg ? dg.price10mAgo : (d.market ? d.market.price10mAgo : null);
+      const dgText = dgPct == null ? 'Drop Guard: waiting for 10m data' : dgBlocked ? `⛔ DROP GUARD BLOCKED - Drop ${dgPct.toFixed(2)}% in 10m (${fmt(dgPrice10mAgo)} -> ${fmt(d.market.lastPrice)}) - NO BUY` : `✅ DROP GUARD OK - Drop ${dgPct.toFixed(2)}% in 10m (${fmt(dgPrice10mAgo)} -> ${fmt(d.market.lastPrice)}) - allowed if Smart 10m passes`;
+
+      document.getElementById('modeTitle').textContent = '🟢 MODE: 10m SMART + DROP GUARD -1.5%';
+      document.getElementById('modeSub').textContent = `Last trade: ${d.config.lastTradeOutcome || 'None yet / New day'} • Bot buys if price +0.05% to +0.8% above 10m avg (${fmt(d.market.rollingAvg10m)}), avg rising, last steps up • ${dgText} • Cooldown 15m after every sell`;
+      document.getElementById('mAdaptive').textContent = '10m SMART + DROP GUARD';
+      document.getElementById('mAdaptiveSub').textContent = 'Last trade: ' + (d.config.lastTradeOutcome || 'None yet') + (dgPct != null ? ` • Drop 10m: ${dgPct.toFixed(2)}%` : '');
 
       document.getElementById('mPrice').textContent = fmt(d.market.lastPrice);
-      document.getElementById('mAvg').textContent = 'Avg (10m): ' + fmt(d.market.rollingAvg10m ?? d.market.rollingAvg);
+      document.getElementById('mAvg').textContent = 'Avg (10m): ' + fmt(d.market.rollingAvg10m ?? d.market.rollingAvg) + (dgPct != null ? ` • Drop 10m: ${dgPct.toFixed(2)}%` : '');
       document.getElementById('mBuyTarget').textContent = 'No Dip';
-      document.getElementById('mRef').textContent = 'Ref (display only): ' + fmt(d.market.referencePrice);
+      document.getElementById('mRef').textContent = 'Ref (display only): ' + fmt(d.market.referencePrice) + (dgPrice10mAgo ? ` • 10m ago: ${fmt(dgPrice10mAgo)}` : '');
       document.getElementById('mTradeAmt').textContent = '$' + d.config.tradeAmountUsdt;
       document.getElementById('mTrades').textContent = d.statsToday.trades;
       document.getElementById('mWL').textContent = `W:${d.statsToday.wins} L:${d.statsToday.losses} • LossStreak:${d.statsToday.consecutiveLosses} / Max 4`;
@@ -339,7 +343,7 @@
       document.getElementById('mTrailSub').textContent = inPos ? (d.position.trailingActive ? '● TRAILING ACTIVE - follows peak -0.4%' : '○ Waiting +0.8% to start trailing') : '-';
       document.getElementById('mTPSL').textContent = inPos ? `${fmt(d.position.takeProfitPrice,2)} / ${fmt(d.position.stopLossPrice,2)}` : '-';
 
-      document.getElementById('autoLossLine').textContent = `Sell Fast V7: NO DIP • Buy on Bounce + 10m SMART • TP +2.2% • SL -1.0% • Trail +0.8% / -0.4% • Cooldown 15m FIXED after EVERY sell • Auto Daily Loss Limit: $${Number(d.config.maxDailyLossUsdt||0).toFixed(2)} (8% of $${Number(d.config.tradeAmountUsdt||0).toFixed(2)}) • Trend Filter: 10m SMART - Price +0.05% to +0.8% above 10m avg, avg rising, last steps up (last 20 polls, 30s each) • Hybrid Buy: min(Dashboard, Free x 0.99)`;
+      document.getElementById('autoLossLine').textContent = `Sell Fast V7: NO DIP • Buy on Bounce + 10m SMART + DROP GUARD -1.5% • If price -1.5% below 10m ago, NO BUY even if Smart 10m says buy • TP +2.2% • SL -1.0% • Trail +0.8% / -0.4% • Cooldown 15m FIXED after EVERY sell • Auto Daily Loss Limit: $${Number(d.config.maxDailyLossUsdt||0).toFixed(2)} (8% of $${Number(d.config.tradeAmountUsdt||0).toFixed(2)}) • Trend Filter: 10m SMART - Price +0.05% to +0.8% above 10m avg, avg rising, last steps up (last 20 polls, 30s each) • Hybrid Buy: min(Dashboard, Free x 0.99)`;
 
       const banner=document.getElementById('posBanner');
       if(inPos){
@@ -350,10 +354,9 @@
         banner.innerHTML=`<span><b>Holding ${d.position.purchasedQty} SOL</b> @ ${fmt(d.position.entryPrice)} • Peak ${fmt(d.position.highestPriceSinceEntry)} • Live Net: ${lpTmp ? fmtPnl(lpTmp.netProfitUsdt) + ' (' + fmtPct(lpTmp.netPercent) + ')' : '-'}</span><span>${d.position.trailingActive?'Trailing ON - Stop: '+fmt(d.position.trailingStopPrice):'Trail waiting +0.8% - Starts at '+fmt(d.position.trailStartPrice)}</span>`;
       } else {
         banner.className='pos-banner flat';
-        banner.innerHTML=`<span>No open position — waiting for Bounce + Price +0.05% to +0.8% above 10m avg — No Dip — Cooldown 15m after last sell</span><span>No Dip</span>`;
+        banner.innerHTML=`<span>No open position — waiting for Bounce + Price +0.05% to +0.8% above 10m avg + DROP GUARD OK (drop > -1.5% in 10m) — No Dip — Cooldown 15m after last sell</span><span>${dgBlocked ? '⛔ DROP GUARD BLOCKED' : 'No Dip'}</span>`;
       }
 
-      // V7: TRAILING BOX - each trade amounts
       let tr = d.trailing || (d.position && d.position.trailing) || (d.liveProfit && d.liveProfit.trailing) || null;
       if(!tr && inPos && d.position.entryPrice){
         tr = fallbackTrailing(Number(d.position.entryPrice), Number(d.position.purchasedQty||0), Number(d.position.highestPriceSinceEntry||d.position.entryPrice), !!d.position.trailingActive, Number(d.market.lastPrice||d.position.entryPrice));
@@ -410,7 +413,6 @@
         document.getElementById('bounceInput').checked = !!d.config.requireBounceTick;
       }
 
-      // LIVE PROFIT
       const lp = d.liveProfit;
       if(lp){
         document.getElementById('lpStatus').textContent = lp.statusText || (lp.status === 'HOLDING' ? 'Holding...' : 'Waiting to Buy...');
@@ -450,7 +452,6 @@
         }
       }
 
-      // BALANCE
       const b = d.accountBalance;
       if(b){
         document.getElementById('balNet').textContent = b.network;
@@ -494,11 +495,10 @@
       } else {
         tbody.innerHTML=d.trades.map(t=>`<tr><td>${t.tradeNumber ?? t.id}</td><td>${t.date||''}</td><td>${fmt(t.entryPrice)}</td><td>${fmt(t.exitPrice)}</td><td>${t.qty}</td><td class="${t.pnlUsdt>=0?'win':'loss'}">${t.pnlUsdt>=0?'+':''}$${Number(t.pnlUsdt).toFixed(4)}</td><td><span class="badge ${t.outcome==='WIN'?'win':'loss'}">${t.outcome}</span></td><td>${t.reason||''}</td></tr>`).join('');
       }
-      // Logs - store text for Copy button
       const logsText=(d.logs||[]).join('\n')||'No logs yet.';
       lastLogsText = logsText;
       document.getElementById('logsBox').textContent = logsText;
-      setMsg(`Synced at ${new Date().toLocaleTimeString()} • ${d.network} • 24/7 • Sell Fast V7 • No Dip • 10m SMART • Cooldown 15m FIXED • SL -1.0% • Trail +0.8% / -0.4% • Auto Daily Loss $${Number(d.config.maxDailyLossUsdt||0).toFixed(2)} (8%)`);
+      setMsg(`Synced at ${new Date().toLocaleTimeString()} • ${d.network} • 24/7 • Sell Fast V7 • No Dip • 10m SMART + DROP GUARD -1.5% • Cooldown 15m FIXED • SL -1.0% • Trail +0.8% / -0.4% • Auto Daily Loss $${Number(d.config.maxDailyLossUsdt||0).toFixed(2)} (8%) • ${dgText}`);
     }catch(e){ setMsg(e.message, true); }
   }
 
