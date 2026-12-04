@@ -28,7 +28,7 @@
     button:active{ transform:scale(.98); }
     .b-blue{ background:linear-gradient(180deg,#2563eb,#1d4ed8); } .b-green{ background:linear-gradient(180deg,#16a34a,#15803d); } .b-amber{ background:linear-gradient(180deg,#d97706,#b45309); } .b-red{ background:linear-gradient(180deg,#dc2626,#b91c1c); } .b-ghost{ background:#1e293b; border:1px solid #334155; }
     .b-violet{ background:linear-gradient(180deg,#7c3aed,#6d28d9); }
-    .controls { display:grid; grid-template-columns:repeat(4,1fr); gap:10px; }
+    .controls { display:grid; grid-template-columns:repeat(5,1fr); gap:10px; }
     @media(max-width:700px){ .controls{grid-template-columns:1fr 1fr} }
     .config-grid { display:grid; grid-template-columns:1fr 1fr 1fr auto; gap:10px; align-items:end; margin-top:12px; }
     @media(max-width:700px){ .config-grid{grid-template-columns:1fr 1fr} .config-grid button{grid-column:1/-1} }
@@ -74,7 +74,7 @@
   <div class="top">
     <div>
       <h1>SOL/USDT <span>Bot Console</span></h1>
-      <p>Live control • Binance Testnet • Lagos (WAT) • 24/7 - No Sleep • Auto-refresh 15s • V8 - 2x HARD SELL • No Dip • Bounce + 10m SMART Trend + DROP GUARD -1.5% + FLOOR $56 • Cooldown 15m FIXED • NO SL • NO TRAIL</p>
+      <p>Live control • Binance Testnet • Lagos (WAT) • 24/7 - No Sleep • Auto-refresh 15s • V9 - 2x HARD SELL • No Dip • Bounce + 10m SMART Trend + DROP GUARD -1.5% + FLOOR $56 + CEILING $71 AUTO ONLY + MANUAL BUY • Cooldown 15m FIXED • NO SL • NO TRAIL</p>
     </div>
     <div class="pill"><span id="liveDot" class="dot"></span><span id="pillStatus">Not connected</span></div>
   </div>
@@ -92,34 +92,36 @@
   <div class="card">
     <h3>🎛️ Bot Controls</h3>
     <div class="controls">
+      <button class="b-green" onclick="manualBuyConfirm()">🟢 MANUAL BUY NOW</button>
       <button class="b-green" onclick="callAction('/api/admin/resume')">▶ Resume</button>
       <button class="b-amber" onclick="callAction('/api/admin/pause')">⏸ Pause</button>
       <button class="b-ghost" onclick="callAction('/api/admin/reset-anchor')">🎯 Reset Anchor</button>
       <button class="b-red" onclick="panicSellConfirm()">🚨 Panic Sell</button>
     </div>
+    <div class="sub" style="margin:10px 0 0;">🟢 MANUAL BUY = Buy NOW at market, bypasses Ceiling $71 / Drop Guard / Smart 10m / Cooldown / Bounce — still BLOCKS if SOL &lt;= $56 Floor or already in position. Sets same HARD SELL 1 +0.8% / HARD SELL 2 +2.2%.</div>
     <div class="config-grid">
       <div><label>Dashboard Total Amount (USDT) - Hybrid</label><input id="tradeAmountInput" type="number" step="0.5" min="5" value="5.5" oninput="updateAutoLossPreview()" /><div class="sub" style="margin:4px 0 0;">Buy = min(Dashboard, Free USDT x 0.99) - never deadlocks</div></div>
       <div><label>Max Daily Loss (USDT) - AUTO 8%</label><input id="maxLossInput" type="number" step="0.05" min="0.1" value="0.44" disabled /><div class="sub" style="margin:4px 0 0;">Auto = Amount x 8% - you don't type this, backend sets it</div></div>
       <div><label>Bounce Filter</label><div class="toggle"><input id="bounceInput" type="checkbox" checked /> <span>Require bounce tick</span></div></div>
       <button class="b-blue" onclick="updateConfig()">Save Amount & Risk</button>
     </div>
-    <div class="sub" style="margin:10px 0 0;">V8 • 2x HARD SELL • NO SL • NO TRAIL • NO PULLBACK • Buy on Bounce + 10m SMART Trend + DROP GUARD -1.5% + FLOOR $56 • If price -1.5% below price 10m ago, NO BUY • If SOL &lt;= $56.00, NO BUY • HARD SELL 1 +0.8% - SELL IMMEDIATELY • HARD SELL 2 +2.2% - SELL IMMEDIATELY (backup) • 1 Win (+$0.032 net) • Cooldown 15m FIXED after EVERY sell (win or loss) • Trend Filter: 10m SMART - 4 checks • Price must be +0.05% to +0.8% above 10m avg, avg rising, last steps up (last 20 polls, 30s each) • 30s poll • Max 4 losses in a row • Unlimited trades 24/7</div>
+    <div class="sub" style="margin:10px 0 0;">V9 • 2x HARD SELL • NO SL • NO TRAIL • NO PULLBACK • Buy on Bounce + 10m SMART Trend + DROP GUARD -1.5% + FLOOR $56 + CEILING $71 AUTO ONLY • AUTO BUY ZONE $56 - $71 • If price -1.5% below price 10m ago, NO AUTO BUY • If SOL &lt;= $56.00, NO BUY (Auto + Manual) • If SOL &gt; $71.00, NO AUTO BUY - Manual Buy only • HARD SELL 1 +0.8% - SELL IMMEDIATELY • HARD SELL 2 +2.2% - SELL IMMEDIATELY (backup) • 1 Win (+$0.032 net) • Cooldown 15m FIXED after EVERY sell (win or loss) • Trend Filter: 10m SMART - 4 checks • Price must be +0.05% to +0.8% above 10m avg, avg rising, last steps up (last 20 polls, 30s each) • 30s poll • Max 4 losses in a row • Unlimited trades 24/7</div>
   </div>
 
-  <!-- V8: 10m SMART + DROP GUARD + FLOOR $56 BANNER -->
-  <div class="mode-banner"><span class="big" id="modeTitle">🟢 MODE: 10m SMART + DROP GUARD -1.5% + FLOOR $56</span><span class="small" id="modeSub">Smart 10m - 4 checks + Drop Guard + Floor - if crash -1.5% in 10m or SOL &lt;= $56, no buy</span></div>
+  <!-- V9: 10m SMART + DROP GUARD + FLOOR $56 + CEILING $71 AUTO ONLY BANNER -->
+  <div class="mode-banner"><span class="big" id="modeTitle">🟢 MODE: 10m SMART + DROP GUARD -1.5% + FLOOR $56 + CEILING $71 AUTO ONLY</span><span class="small" id="modeSub">Smart 10m - 4 checks + Drop Guard + Floor + Ceiling - if crash -1.5% in 10m or SOL &lt;= $56, no buy - if SOL &gt; $71, no AUTO buy, Manual only</span></div>
 
   <div id="posBanner" class="pos-banner flat"><span>No open position</span><span>-</span></div>
 
-  <!-- V8: 2x HARD SELL - EACH TRADE AMOUNTS - ALWAYS VISIBLE - NO TRAIL -->
+  <!-- V9: 2x HARD SELL + BUY ZONE -->
   <div class="card">
     <h3>🎯 2x HARD SELL - Each Trade Amounts <span class="badge grey" id="trailBadge">NO POSITION</span></h3>
     <div class="sub" id="trailHeadline">Shows exact $ for THIS trade - sell immediately at +0.8% or +2.2% - NO pullback, NO trail</div>
     <div class="grid">
       <div class="stat green" id="trailStartCard"><div class="l">HARD SELL 1 (+0.8%) - SELL IMMEDIATELY</div><div class="v" id="trailStartPrice">-</div><div class="s" id="trailStartProfit">-</div></div>
       <div class="stat violet" id="trailStopCard"><div class="l">HARD SELL 2 (+2.2%) - SELL IMMEDIATELY</div><div class="v" id="trailStopPrice">-</div><div class="s" id="trailStopProfit">-</div></div>
-      <div class="stat blue"><div class="l">FLOOR GUARD - DO NOT BUY BELOW</div><div class="v" id="trailTpPrice">-</div><div class="s" id="trailTpProfit">If SOL &lt;= $56.00, NO BUY - too low</div></div>
-      <div class="stat red"><div class="l">SL - REMOVED</div><div class="v" id="trailSlPrice">-</div><div class="s" id="trailSlProfit">NO SL - NO auto loss - hold until HARD SELL or Panic Sell</div></div>
+      <div class="stat blue"><div class="l">BUY ZONE - AUTO ONLY</div><div class="v" id="trailTpPrice">-</div><div class="s" id="trailTpProfit">Auto Buy only if $56 &lt; SOL &lt;= $71</div></div>
+      <div class="stat amber"><div class="l">CEILING GUARD - AUTO BLOCKED ABOVE</div><div class="v" id="trailSlPrice">-</div><div class="s" id="trailSlProfit">If SOL &gt; $71.00, NO AUTO BUY - Manual Buy only</div></div>
       <div class="stat" id="trailDistCard" style="grid-column:span 2;"><div class="l">Distance To HARD SELL 1</div><div class="v" id="trailDist" style="font-size:1rem;">-</div><div class="s" id="trailDistSub">-</div></div>
       <div class="stat" id="trailStatusCard" style="grid-column:span 2;"><div class="l">Hard Sell Status</div><div class="v" id="trailStatus" style="font-size:1rem;">-</div><div class="s" id="trailStatusSub">NO TRAIL - NO PULLBACK - Sell immediately at +0.8%</div></div>
     </div>
@@ -158,16 +160,16 @@
     <div class="grid">
       <div class="stat blue"><div class="l">SOL Price</div><div class="v" id="mPrice">-</div><div class="s" id="mAvg">Avg (10m): -</div></div>
       <div class="stat violet"><div class="l">Buy Trigger - No Dip</div><div class="v" id="mBuyTarget">No Dip</div><div class="s" id="mRef">Ref: -</div></div>
-      <div class="stat green"><div class="l">Trend Mode - V8</div><div class="v" id="mAdaptive">10m SMART + DROP GUARD + FLOOR $56</div><div class="s" id="mAdaptiveSub">Last trade: -</div></div>
+      <div class="stat green"><div class="l">Trend Mode - V9</div><div class="v" id="mAdaptive">10m SMART + DROP GUARD + FLOOR $56 + CEILING $71</div><div class="s" id="mAdaptiveSub">Last trade: -</div></div>
       <div class="stat"><div class="l">Trade Size - Hybrid</div><div class="v" id="mTradeAmt">-</div><div class="s">min(Dashboard, Free x 0.99)</div></div>
       <div class="stat"><div class="l">Trades Today</div><div class="v" id="mTrades">-</div><div class="s" id="mWL">W:0 L:0</div></div>
       <div class="stat" id="pnlCard"><div class="l">Daily Net PnL</div><div class="v" id="mPnl">-</div><div class="s" id="mCooldown">Cooldown: -</div></div>
       <div class="stat"><div class="l">In Position</div><div class="v" id="mPos">-</div><div class="s" id="mEntry">Entry: -</div></div>
       <div class="stat"><div class="l">Peak / Hard Sell</div><div class="v" id="mTrail">-</div><div class="s" id="mTrailSub">-</div></div>
-      <div class="stat"><div class="l">Hard Sell 1 / 2</div><div class="v" id="mTPSL">-</div><div class="s">+0.8% / +2.2% from ACTUAL fill • NO SL • NO TRAIL • FLOOR $56</div></div>
+      <div class="stat"><div class="l">Hard Sell 1 / 2</div><div class="v" id="mTPSL">-</div><div class="s">+0.8% / +2.2% from ACTUAL fill • NO SL • NO TRAIL • BUY ZONE $56 - $71</div></div>
       <div class="stat amber"><div class="l">Cooldown - FIXED 15m</div><div class="v" id="mCooldownBig">-</div><div class="s">After EVERY sell - win or loss</div></div>
     </div>
-    <div class="sub" style="margin:10px 0 0;" id="autoLossLine">Auto Daily Loss Limit: - • Trend Filter: 10m SMART + DROP GUARD -1.5% + FLOOR $56</div>
+    <div class="sub" style="margin:10px 0 0;" id="autoLossLine">Auto Daily Loss Limit: - • Trend Filter: 10m SMART + DROP GUARD -1.5% + FLOOR $56 + CEILING $71 AUTO ONLY</div>
   </div>
 
   <div class="row2">
@@ -286,7 +288,6 @@
       setCopyMsg('Copy blocked by browser - long-press the logs box, Select All, Copy.', false);
     }
   }
-  // V8: no trailing fallback - hard sell only
   function fallbackHardSell(entry, qty, now){
     if(!entry) return null;
     const hs1 = entry * 1.008;
@@ -300,28 +301,31 @@
       const d=await apiFetch('/api/admin/dashboard');
       const pill=document.getElementById('pillStatus');
       const dot=document.getElementById('liveDot');
-      pill.textContent = `${d.status} • ${d.network==='BINANCE_LIVE'?'LIVE': d.network==='BINANCE_TESTNET'?'TESTNET':d.network} • ${d.market.dateWAT||''} • 24/7 • V8 - 2x HARD SELL • No Dip • 10m SMART + DROP GUARD -1.5% + FLOOR $56 • Cooldown 15m • NO SL • NO TRAIL`;
+      pill.textContent = `${d.status} • ${d.network==='BINANCE_LIVE'?'LIVE': d.network==='BINANCE_TESTNET'?'TESTNET':d.network} • ${d.market.dateWAT||''} • 24/7 • V9 - 2x HARD SELL • No Dip • 10m SMART + DROP GUARD -1.5% + FLOOR $56 + CEILING $71 AUTO ONLY + MANUAL BUY • Cooldown 15m • NO SL • NO TRAIL`;
       dot.className = 'dot ' + (d.status==='RUNNING' ? '' : 'paused');
 
-      // DROP GUARD + FLOOR GUARD
+      // DROP GUARD + FLOOR GUARD + CEILING GUARD
       const dg = d.dropGuard || (d.market && d.market.dropGuard) || null;
       const dgPct = dg ? Number(dg.dropPct) : (d.market && d.market.dropPct10m != null ? Number(d.market.dropPct10m) : null);
       const dgBlocked = dg ? !!dg.blocked : (dgPct != null ? dgPct < -1.5 : false);
       const dgPrice10mAgo = dg ? dg.price10mAgo : (d.market ? d.market.price10mAgo : null);
-      const dgText = dgPct == null ? 'Drop Guard: waiting for 10m data' : dgBlocked ? `⛔ DROP GUARD BLOCKED - Drop ${dgPct.toFixed(2)}% in 10m (${fmt(dgPrice10mAgo)} -> ${fmt(d.market.lastPrice)}) - NO BUY` : `✅ DROP GUARD OK - Drop ${dgPct.toFixed(2)}% in 10m (${fmt(dgPrice10mAgo)} -> ${fmt(d.market.lastPrice)}) - allowed if Smart 10m passes`;
+      const dgText = dgPct == null ? 'Drop Guard: waiting for 10m data' : dgBlocked ? `⛔ DROP GUARD BLOCKED - Drop ${dgPct.toFixed(2)}% in 10m (${fmt(dgPrice10mAgo)} -> ${fmt(d.market.lastPrice)}) - NO AUTO BUY` : `✅ DROP GUARD OK - Drop ${dgPct.toFixed(2)}% in 10m (${fmt(dgPrice10mAgo)} -> ${fmt(d.market.lastPrice)}) - allowed if Smart 10m passes`;
       const fg = d.floorGuard || (d.market && d.market.floorGuard) || null;
       const fgBlocked = fg ? !!fg.blocked : (d.market.lastPrice != null ? Number(d.market.lastPrice) <= 56 : false);
-      const fgText = fgBlocked ? `⛔ FLOOR GUARD BLOCKED - SOL ${fmt(d.market.lastPrice)} <= $56.00 - NO BUY` : `✅ FLOOR GUARD OK - SOL ${fmt(d.market.lastPrice)} above $56.00`;
+      const fgText = fgBlocked ? `⛔ FLOOR GUARD BLOCKED - SOL ${fmt(d.market.lastPrice)} <= $56.00 - NO BUY (Auto + Manual)` : `✅ FLOOR GUARD OK - SOL ${fmt(d.market.lastPrice)} above $56.00`;
+      const cg = d.ceilingGuard || (d.market && d.market.ceilingGuard) || null;
+      const cgBlocked = cg ? !!cg.blocked : (d.market.lastPrice != null ? Number(d.market.lastPrice) > 71 : false);
+      const cgText = cgBlocked ? `⛔ CEILING BLOCKED - SOL ${fmt(d.market.lastPrice)} > $71.00 - NO AUTO BUY - Manual Buy only` : `✅ CEILING OK - SOL ${fmt(d.market.lastPrice)} at/below $71.00 - Auto Buy allowed`;
 
-      document.getElementById('modeTitle').textContent = '🟢 MODE: 10m SMART + DROP GUARD -1.5% + FLOOR $56';
-      document.getElementById('modeSub').textContent = `Last trade: ${d.config.lastTradeOutcome || 'None yet / New day'} • Bot buys if price +0.05% to +0.8% above 10m avg (${fmt(d.market.rollingAvg10m)}), avg rising, last steps up • ${dgText} • ${fgText} • Cooldown 15m after every sell`;
-      document.getElementById('mAdaptive').textContent = '10m SMART + DROP GUARD + FLOOR $56';
-      document.getElementById('mAdaptiveSub').textContent = 'Last trade: ' + (d.config.lastTradeOutcome || 'None yet') + (dgPct != null ? ` • Drop 10m: ${dgPct.toFixed(2)}%` : '') + (fgBlocked ? ' • FLOOR BLOCKED' : ' • Floor OK');
+      document.getElementById('modeTitle').textContent = '🟢 MODE: 10m SMART + DROP GUARD -1.5% + FLOOR $56 + CEILING $71 AUTO ONLY';
+      document.getElementById('modeSub').textContent = `Last trade: ${d.config.lastTradeOutcome || 'None yet / New day'} • Bot buys if price +0.05% to +0.8% above 10m avg (${fmt(d.market.rollingAvg10m)}), avg rising, last steps up • ${dgText} • ${fgText} • ${cgText} • Cooldown 15m after every sell`;
+      document.getElementById('mAdaptive').textContent = '10m SMART + DROP GUARD + FLOOR $56 + CEILING $71';
+      document.getElementById('mAdaptiveSub').textContent = 'Last trade: ' + (d.config.lastTradeOutcome || 'None yet') + (dgPct != null ? ` • Drop 10m: ${dgPct.toFixed(2)}%` : '') + (fgBlocked ? ' • FLOOR BLOCKED' : ' • Floor OK') + (cgBlocked ? ' • ⛔ CEILING BLOCKED' : ' • Ceiling OK');
 
       document.getElementById('mPrice').textContent = fmt(d.market.lastPrice);
-      document.getElementById('mAvg').textContent = 'Avg (10m): ' + fmt(d.market.rollingAvg10m ?? d.market.rollingAvg) + (dgPct != null ? ` • Drop 10m: ${dgPct.toFixed(2)}%` : '') + (fgBlocked ? ' • ⛔ FLOOR BLOCKED' : ' • Floor OK');
+      document.getElementById('mAvg').textContent = 'Avg (10m): ' + fmt(d.market.rollingAvg10m ?? d.market.rollingAvg) + (dgPct != null ? ` • Drop 10m: ${dgPct.toFixed(2)}%` : '') + (fgBlocked ? ' • ⛔ FLOOR BLOCKED' : ' • Floor OK') + (cgBlocked ? ' • ⛔ CEILING BLOCKED' : ' • Ceiling OK');
       document.getElementById('mBuyTarget').textContent = 'No Dip';
-      document.getElementById('mRef').textContent = 'Ref (display only): ' + fmt(d.market.referencePrice) + (dgPrice10mAgo ? ` • 10m ago: ${fmt(dgPrice10mAgo)}` : '') + ` • Floor: $56.00`;
+      document.getElementById('mRef').textContent = 'Ref (display only): ' + fmt(d.market.referencePrice) + (dgPrice10mAgo ? ` • 10m ago: ${fmt(dgPrice10mAgo)}` : '') + ` • Buy Zone: $56 - $71`;
       document.getElementById('mTradeAmt').textContent = '$' + d.config.tradeAmountUsdt;
       document.getElementById('mTrades').textContent = d.statsToday.trades;
       document.getElementById('mWL').textContent = `W:${d.statsToday.wins} L:${d.statsToday.losses} • LossStreak:${d.statsToday.consecutiveLosses} / Max 4`;
@@ -334,7 +338,7 @@
       pnlCard.className = 'stat ' + (pnl>=0?'green':'red');
       const cdLeft = d.market.cooldownUntil && d.market.cooldownUntil>Date.now() ? Math.ceil((d.market.cooldownUntil-Date.now())/60000) : 0;
       document.getElementById('mCooldown').textContent = cdLeft>0
-        ? `Cooldown 15m FIXED: ${cdLeft}m left - watching, not buying`
+        ? `Cooldown 15m FIXED: ${cdLeft}m left - watching, not buying (Manual Buy still works)`
         : 'Cooldown: none - ready to buy';
       document.getElementById('mCooldownBig').textContent = cdLeft>0 ? cdLeft + 'm left' : 'READY';
       document.getElementById('mCooldownBig').className = 'v ' + (cdLeft>0 ? 'loss' : 'win');
@@ -345,12 +349,11 @@
       document.getElementById('mEntry').textContent = inPos ? `Entry (actual fill): ${fmt(d.position.entryPrice)} • Qty ${d.position.purchasedQty}` : 'Entry: -';
       document.getElementById('mTrail').textContent = inPos ? fmt(d.position.highestPriceSinceEntry) : '-';
       document.getElementById('mTrailSub').textContent = inPos ? 'NO TRAIL - Sell at HARD SELL 1 +0.8%' : '-';
-      // V8: Hard Sell 1 / 2 - support both new fields and old takeProfitPrice
       const hs1Pos = d.position.hardSell1Price || d.position.trailStartPrice || null;
       const hs2Pos = d.position.hardSell2Price || d.position.takeProfitPrice || null;
       document.getElementById('mTPSL').textContent = inPos ? `${fmt(hs1Pos,2)} / ${fmt(hs2Pos,2)}` : '-';
 
-      document.getElementById('autoLossLine').textContent = `V8: NO DIP • Buy on Bounce + 10m SMART + DROP GUARD -1.5% + FLOOR $56 • If price -1.5% below 10m ago, NO BUY • If SOL <= $56.00, NO BUY • HARD SELL 1 +0.8% • HARD SELL 2 +2.2% • NO SL • NO TRAIL • Cooldown 15m FIXED after EVERY sell • Auto Daily Loss Limit: $${Number(d.config.maxDailyLossUsdt||0).toFixed(2)} (8% of $${Number(d.config.tradeAmountUsdt||0).toFixed(2)}) • Trend Filter: 10m SMART - Price +0.05% to +0.8% above 10m avg, avg rising, last steps up (last 20 polls, 30s each) • Hybrid Buy: min(Dashboard, Free x 0.99)`;
+      document.getElementById('autoLossLine').textContent = `V9: NO DIP • Buy on Bounce + 10m SMART + DROP GUARD -1.5% + FLOOR $56 + CEILING $71 AUTO ONLY • AUTO BUY ZONE $56 - $71 • If price -1.5% below 10m ago, NO AUTO BUY • If SOL <= $56.00, NO BUY (Auto + Manual) • If SOL > $71.00, NO AUTO BUY - Manual only • HARD SELL 1 +0.8% • HARD SELL 2 +2.2% • NO SL • NO TRAIL • Cooldown 15m FIXED after EVERY sell • Auto Daily Loss Limit: $${Number(d.config.maxDailyLossUsdt||0).toFixed(2)} (8% of $${Number(d.config.tradeAmountUsdt||0).toFixed(2)}) • Trend Filter: 10m SMART - Price +0.05% to +0.8% above 10m avg, avg rising, last steps up (last 20 polls, 30s each) • Hybrid Buy: min(Dashboard, Free x 0.99)`;
 
       const banner=document.getElementById('posBanner');
       if(inPos){
@@ -361,18 +364,15 @@
         banner.innerHTML=`<span><b>Holding ${d.position.purchasedQty} SOL</b> @ ${fmt(d.position.entryPrice)} • Peak ${fmt(d.position.highestPriceSinceEntry)} • Live Net: ${lpTmp ? fmtPnl(lpTmp.netProfitUsdt) + ' (' + fmtPct(lpTmp.netPercent) + ')' : '-'}</span><span>HARD SELL 1: ${fmt(hs1Pos)} (+0.8%) • NO SL • NO TRAIL</span>`;
       } else {
         banner.className='pos-banner flat';
-        banner.innerHTML=`<span>No open position — waiting for Bounce + Price +0.05% to +0.8% above 10m avg + DROP GUARD OK + FLOOR OK (SOL > $56) — No Dip — Cooldown 15m after last sell</span><span>${dgBlocked ? '⛔ DROP GUARD BLOCKED' : fgBlocked ? '⛔ FLOOR BLOCKED - SOL <= $56' : 'No Dip'}</span>`;
+        banner.innerHTML=`<span>No open position — waiting for Bounce + Price +0.05% to +0.8% above 10m avg + DROP GUARD OK + FLOOR OK + CEILING OK (Buy Zone $56 - $71) — No Dip — Cooldown 15m after last sell</span><span>${dgBlocked ? '⛔ DROP GUARD BLOCKED' : fgBlocked ? '⛔ FLOOR BLOCKED - SOL <= $56' : cgBlocked ? '⛔ CEILING BLOCKED - SOL > $71 - Manual Buy only' : 'No Dip'}</span>`;
       }
 
-      // V8: Hard Sell info - support new + old field names
       let tr = d.hardSellInfo || d.trailing || (d.position && d.position.trailing) || (d.liveProfit && d.liveProfit.trailing) || null;
-      // Normalize: backend V8 returns hardSell1Price / hardSell2Price, old returns trailStartPrice
       if(tr && !tr.hardSell1Price && tr.trailStartPrice) tr.hardSell1Price = tr.trailStartPrice;
       if(tr && !tr.hardSell1ProfitNet && tr.trailStartProfitNet != null) tr.hardSell1ProfitNet = tr.trailStartProfitNet;
       if(!tr && inPos && d.position.entryPrice){
         tr = fallbackHardSell(Number(d.position.entryPrice), Number(d.position.purchasedQty||0), Number(d.market.lastPrice||d.position.entryPrice));
       }
-      // If backend already gave position HS prices, prefer them
       if(inPos && hs1Pos && tr) { tr.hardSell1Price = Number(hs1Pos); }
       if(inPos && hs2Pos && tr) { tr.hardSell2Price = Number(hs2Pos); }
 
@@ -383,10 +383,10 @@
         document.getElementById('trailStartProfit').textContent='No position - waiting for next buy';
         document.getElementById('trailStopPrice').textContent='-';
         document.getElementById('trailStopProfit').textContent='HARD SELL 2 will show on next trade';
-        document.getElementById('trailTpPrice').textContent='$56.00 Floor';
-        document.getElementById('trailTpProfit').textContent = fgBlocked ? `⛔ FLOOR BLOCKED - SOL ${fmt(d.market.lastPrice)} <= $56.00 - NO BUY` : `✅ FLOOR OK - SOL ${fmt(d.market.lastPrice)} above $56.00 - allowed`;
-        document.getElementById('trailSlPrice').textContent='REMOVED';
-        document.getElementById('trailSlProfit').textContent='NO SL - NO auto loss - hold until HARD SELL or Panic Sell';
+        document.getElementById('trailTpPrice').textContent='$56.00 - $71.00';
+        document.getElementById('trailTpProfit').textContent = fgBlocked ? `⛔ FLOOR BLOCKED - SOL ${fmt(d.market.lastPrice)} <= $56.00 - NO BUY` : cgBlocked ? `⛔ CEILING BLOCKED - SOL ${fmt(d.market.lastPrice)} > $71.00 - NO AUTO BUY - Manual only` : `✅ BUY ZONE OK - SOL ${fmt(d.market.lastPrice)} in $56 - $71 - Auto allowed`;
+        document.getElementById('trailSlPrice').textContent='$71.00 Ceiling';
+        document.getElementById('trailSlProfit').textContent = cgBlocked ? `⛔ CEILING BLOCKED - SOL ${fmt(d.market.lastPrice)} > $71.00` : `✅ CEILING OK - SOL ${fmt(d.market.lastPrice)} at/below $71.00`;
         document.getElementById('trailDist').textContent='Waiting for next buy';
         document.getElementById('trailDistSub').textContent='HARD SELL 1 will be Entry +0.8% on next trade';
         document.getElementById('trailStatus').textContent='No position';
@@ -398,16 +398,15 @@
         document.getElementById('trailStartPrice').textContent = fmt(tr.hardSell1Price);
         document.getElementById('trailStartProfit').textContent = `If sold at HARD SELL 1: ${fmtPnl(tr.hardSell1ProfitNet)} net • Gross ${fmtPnl(tr.hardSell1ProfitGross)} • SELL IMMEDIATELY`;
         document.getElementById('trailStartPrice').className = 'v win';
-        // Second box now = HARD SELL 2
         const hs2 = tr.hardSell2Price || hs2Pos;
         const hs2Net = tr.hardSell2ProfitNet != null ? tr.hardSell2ProfitNet : (hs2 ? (Number(hs2)-Number(d.position.entryPrice))*Number(d.position.purchasedQty||0) : null);
         document.getElementById('trailStopPrice').textContent = fmt(hs2);
         document.getElementById('trailStopProfit').textContent = `If sold at HARD SELL 2: ${fmtPnl(hs2Net)} net • Backup - HS1 hits first • SELL IMMEDIATELY`;
         document.getElementById('trailStopPrice').className = 'v win';
-        document.getElementById('trailTpPrice').textContent = '$56.00 Floor';
-        document.getElementById('trailTpProfit').textContent = fgBlocked ? `⛔ FLOOR BLOCKED - SOL ${fmt(d.market.lastPrice)} <= $56.00` : `✅ FLOOR OK - SOL ${fmt(d.market.lastPrice)} above $56.00`;
-        document.getElementById('trailSlPrice').textContent = 'REMOVED';
-        document.getElementById('trailSlProfit').textContent = 'NO SL - NO auto loss';
+        document.getElementById('trailTpPrice').textContent = '$56.00 - $71.00';
+        document.getElementById('trailTpProfit').textContent = fgBlocked ? `⛔ FLOOR BLOCKED - SOL ${fmt(d.market.lastPrice)} <= $56.00` : cgBlocked ? `⛔ CEILING BLOCKED - SOL ${fmt(d.market.lastPrice)} > $71.00` : `✅ BUY ZONE OK - SOL ${fmt(d.market.lastPrice)} in $56 - $71`;
+        document.getElementById('trailSlPrice').textContent = '$71.00 Ceiling';
+        document.getElementById('trailSlProfit').textContent = cgBlocked ? `⛔ CEILING BLOCKED - SOL ${fmt(d.market.lastPrice)} > $71.00` : `✅ CEILING OK - SOL ${fmt(d.market.lastPrice)} at/below $71.00`;
         const distPct = tr.distanceToHardSell1Percent != null ? Number(tr.distanceToHardSell1Percent) : (tr.distanceToTrailStartPercent != null ? Number(tr.distanceToTrailStartPercent) : 0);
         const need = Math.max(0, Number(tr.hardSell1Price) - Number(d.market.lastPrice||0));
         document.getElementById('trailDist').textContent = `Need +${fmt(need)} more to hit HARD SELL 1 (${fmtPct(Math.max(0,distPct))} away)`;
@@ -455,7 +454,6 @@
           document.getElementById('lpCover').textContent = 'Waiting for next buy';
           document.getElementById('lpDetail').textContent = `Waiting • Daily Closed PnL: ${fmtPnl(lp.dailyPnlClosed)}`;
         } else {
-          // V8: distance to HARD SELL 1, not SL
           const hs1Live = lp.hardSell1Price || hs1Pos;
           const distUsdt = hs1Live ? ((Number(hs1Live) - Number(lp.currentPrice)) * Number(lp.qty)).toFixed(4) : '-';
           const distPctLive = hs1Live ? (((Number(hs1Live) - Number(lp.currentPrice)) / Number(lp.entryPrice)) * 100).toFixed(3) : '-';
@@ -512,7 +510,7 @@
       const logsText=(d.logs||[]).join('\n')||'No logs yet.';
       lastLogsText = logsText;
       document.getElementById('logsBox').textContent = logsText;
-      setMsg(`Synced at ${new Date().toLocaleTimeString()} • ${d.network} • 24/7 • V8 - 2x HARD SELL • No Dip • 10m SMART + DROP GUARD -1.5% + FLOOR $56 • Cooldown 15m FIXED • NO SL • NO TRAIL • Auto Daily Loss $${Number(d.config.maxDailyLossUsdt||0).toFixed(2)} (8%) • ${dgText} • ${fgText}`);
+      setMsg(`Synced at ${new Date().toLocaleTimeString()} • ${d.network} • 24/7 • V9 - 2x HARD SELL • No Dip • 10m SMART + DROP GUARD -1.5% + FLOOR $56 + CEILING $71 AUTO ONLY + MANUAL BUY • Cooldown 15m FIXED • NO SL • NO TRAIL • Auto Daily Loss $${Number(d.config.maxDailyLossUsdt||0).toFixed(2)} (8%) • ${dgText} • ${fgText} • ${cgText}`);
     }catch(e){ setMsg(e.message, true); }
   }
 
@@ -525,6 +523,11 @@
     try{ const r=await apiFetch('/api/admin/config','POST',{tradeAmountUsdt,requireBounceTick}); setMsg(r.message||'Config updated'); await loadDashboard(); }catch(e){ setMsg(e.message,true); }
   }
   async function panicSellConfirm(){ if(!confirm('Sell open SOL position immediately at market?')) return; await callAction('/api/admin/panic-sell'); }
+  async function manualBuyConfirm(){
+    const amt = document.getElementById('tradeAmountInput').value || '5.5';
+    if(!confirm(`MANUAL BUY NOW?\n\nBuy $${amt} SOL at market NOW?\n\nThis bypasses Ceiling $71 / Drop Guard / Smart 10m / Cooldown / Bounce.\nIt still BLOCKS if SOL <= $56 Floor or already in position.\n\nBot will set HARD SELL 1 +0.8% / HARD SELL 2 +2.2% automatically.`)) return;
+    await callAction('/api/admin/manual-buy');
+  }
 
   if(apiUrlEl.value && secretEl.value) loadDashboard();
   setInterval(()=>{ if(apiUrlEl.value && secretEl.value) loadDashboard(); }, 15000);
