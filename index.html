@@ -77,7 +77,7 @@
   <div class="top">
     <div>
       <h1>SOL/USDT + Deriv <span>Bot Console</span></h1>
-      <p>Live control • <span id="topNet">Binance Testnet / Live</span> • <span id="topDerivNet">Deriv Demo</span> • Lagos (WAT) • 24/7 - No Sleep • Auto-refresh 15s • V14.6 - SOL DIP -0.5% + DERIV R_100 REVERSAL STREAK 3 + CONFIRMATION + MOVE 0.8 + 3 TICKS • Price: Public WS + Ping 30s</p>
+      <p>Live control • <span id="topNet">Binance Testnet / Live</span> • <span id="topDerivNet">Deriv Demo</span> • Lagos (WAT) • 24/7 - No Sleep • Auto-refresh 15s • V14.6 - SOL DIP -0.5% + DERIV R_100 REVERSAL STREAK 3 FAST + MOVE 0.5 + 3 TICKS • Price: Public WS + Ping 30s</p>
     </div>
     <div class="pill"><span id="liveDot" class="dot"></span><span id="pillStatus">Not connected</span></div>
   </div>
@@ -95,10 +95,10 @@
     <div id="statusMsg" class="msg">Enter your Render URL + ADMIN_SECRET to connect.</div>
   </div>
 
-  <!-- ============ DERIV V14.6 ============ -->
+  <!-- ============ DERIV V14.6 FAST ============ -->
   <div class="card">
-    <h3>📈 Deriv - Volatility 100 Index (R_100) - REVERSAL STREAK 3 + CONFIRMATION + MOVE 0.8 + 3 TICKS <span class="badge grey" id="derivStatusBadge">-</span></h3>
-    <div class="sub" id="derivSub">Stake $0.35 fixed • 1 at a time • 3 UP + 1 DOWN -> BUY DOWN • 3 DOWN + 1 UP -> BUY UP • Move >= 0.8 • Duration 3 ticks • NO EMA • 3 losses = Pause 15m • Daily loss -$1.20 = Stop • Clear history + Wait 15s after trade • Price: Public WS + Ping 30s</div>
+    <h3>📈 Deriv - Volatility 100 Index (R_100) - REVERSAL STREAK 3 FAST + MOVE 0.5 + 3 TICKS <span class="badge grey" id="derivStatusBadge">-</span></h3>
+    <div class="sub" id="derivSub">Stake $0.35 fixed • 1 at a time • 3 UP -> BUY DOWN • 3 DOWN -> BUY UP • Move >= 0.5 • Duration 3 ticks • NO EMA • NO CONFIRMATION • 3 losses = Pause 15m • Daily profit +$1.00 = Stop • Daily loss -$1.80 = Stop • Clear history + Wait 15s after trade • Price: Public WS + Ping 30s</div>
     <div class="controls" style="margin-bottom:12px;">
       <button class="b-amber" onclick="callAction('/api/admin/deriv/pause')">⏸ Pause Deriv Only</button>
       <button class="b-green" onclick="callAction('/api/admin/deriv/resume')">▶ Resume Deriv Only</button>
@@ -111,8 +111,8 @@
       <div class="stat"><div class="l">In Deriv Trade?</div><div class="v" id="dInTrade">-</div><div class="s" id="dInTradeSub">-</div></div>
       <div class="stat"><div class="l">Trades Today (Deriv)</div><div class="v" id="dTrades">-</div><div class="s" id="dWL">W:0 L:0</div></div>
       <div class="stat"><div class="l">Stake - Fixed</div><div class="v" id="dStake">-</div><div class="s">1 at a time • No Martingale</div></div>
-      <div class="stat" style="grid-column:span 2;"><div class="l">Deriv Strategy - V14.6 REVERSAL + CONFIRMATION</div><div class="v" id="dStrategy" style="font-size:1rem;">-</div><div class="s" id="dStrategySub">3 UP + 1 DOWN -> BUY DOWN (PUT) • 3 DOWN + 1 UP -> BUY UP (CALL) • NO EMA</div></div>
-      <div class="stat" style="grid-column:span 2;"><div class="l">Deriv Streak + Move + Duration</div><div class="v" id="dStreak" style="font-size:1rem;">-</div><div class="s" id="dStreakSub">Need 3 in a row + Move >= 0.8 in those 3 ticks + 1 confirmation tick opposite • Duration 3 ticks • 1 flat tick allowed in streak</div></div>
+      <div class="stat" style="grid-column:span 2;"><div class="l">Deriv Strategy - V14.6 FAST REVERSAL</div><div class="v" id="dStrategy" style="font-size:1rem;">-</div><div class="s" id="dStrategySub">3 UP -> BUY DOWN (PUT) • 3 DOWN -> BUY UP (CALL) • NO EMA • NO CONFIRMATION</div></div>
+      <div class="stat" style="grid-column:span 2;"><div class="l">Deriv Streak + Move + Duration</div><div class="v" id="dStreak" style="font-size:1rem;">-</div><div class="s" id="dStreakSub">Need 3 in a row + Move >= 0.5 in those 3 ticks • Duration 3 ticks • 1 flat tick allowed in streak • NO 4th confirmation tick</div></div>
       <div class="stat" style="grid-column:span 2;"><div class="l">Deriv Signal</div><div class="v" id="dSignal" style="font-size:1rem;">-</div><div class="s" id="dSignalSub">-</div></div>
       <div class="stat" style="grid-column:span 2;"><div class="l">Last Deriv Result</div><div class="v" id="dLastResult" style="font-size:1rem;">-</div><div class="s" id="dLastResultSub">Win = +$0.31 approx • Loss = -$0.35</div></div>
       <div class="stat" style="grid-column:span 2;"><div class="l">Deriv WS Status - V14.6</div><div class="v" id="dWsStatus" style="font-size:1rem;">-</div><div class="s" id="dWsSub">-</div></div>
@@ -140,7 +140,7 @@
       <button class="b-blue" onclick="updateConfig()">Save Amount & Risk</button>
     </div>
     <div class="sub" style="margin:10px 0 0;">V14.6 • SOL: DIP BUY -0.5% FROM LAST SELL • DROP GUARD -1.5% • FLOOR $56 • CEILING $71 AUTO ONLY • HARD SELL 1 +0.8% • NO SL • NO TRAIL • If price drops -1.5% in 10m, NO AUTO BUY even if DIP hit • If SOL &lt;= $56.00, NO BUY (Auto + Manual) • If SOL &gt; $71.00, NO AUTO BUY - Manual Buy only • Cooldown 15m FIXED after EVERY sell (win or loss) • 30s poll • Max 4 losses in a row • Unlimited trades 24/7 • NOTIONAL FIX: If sell value &lt; $5.10, bot auto-clears dust</div>
-    <div class="sub" style="margin:6px 0 0;">DERIV V14.6: R_100 • REVERSAL STREAK 3 + CONFIRMATION + MOVE >= 0.8 • Duration 3 ticks • Stake $0.35 fixed • 1 at a time • NO EMA • Clear history + Wait 15s after trade • 3 losses = Pause 15m • Daily loss -$1.20 = Stop day • Price: Public WS + Ping 30s • Trade: REST bulk-purchase contract_parameters • Results: Contract profit first, balance-diff backup • 1 token: DERIV_MODE=demo / live</div>
+    <div class="sub" style="margin:6px 0 0;">DERIV V14.6 FAST: R_100 • REVERSAL STREAK 3 FAST + MOVE >= 0.5 • Duration 3 ticks • Stake $0.35 fixed • 1 at a time • NO EMA • NO CONFIRMATION • Clear history + Wait 15s after trade • 3 losses = Pause 15m • Daily profit +$1.00 = Stop • Daily loss -$1.80 = Stop • Price: Public WS + Ping 30s • Trade: REST bulk-purchase contract_parameters • Results: Contract profit first, balance-diff backup • 1 token: DERIV_MODE=demo / live</div>
   </div>
 
   <div class="mode-banner"><span class="big" id="modeTitle">🟢 MODE: DIP BUY -0.5% FROM LAST SELL + DROP GUARD -1.5% + FLOOR $56 + CEILING $71 AUTO ONLY</span><span class="small" id="modeSub">Buy only when price drops -0.5% below last sell, and 10m drop is NOT worse than -1.5%</span></div>
@@ -244,6 +244,16 @@
         <div class="s" id="derivWeeklyBreakdown" style="font-size:0.82rem;color:var(--muted);margin-top:6px;">-</div>
       </div>
     </div>
+    <div class="card" style="grid-column:1/-1;">
+      <h3>📈 Weekly Report - Combined - SOL + Deriv</h3>
+      <div class="sub">Total win / loss for the week - Both bots together</div>
+      <div class="report-box">
+        <div class="l" style="font-size:0.72rem;color:var(--muted);font-weight:700;">TOTAL WIN / LOSS THIS WEEK - COMBINED</div>
+        <div class="report-total" id="combinedWeeklyTotal">-</div>
+        <div class="s" id="combinedWeeklyVerdict" style="font-size:0.85rem;color:var(--muted);">-</div>
+        <div class="s" id="combinedWeeklyBreakdown" style="font-size:0.82rem;color:var(--muted);margin-top:6px;">-</div>
+      </div>
+    </div>
   </div>
 
   <div class="card">
@@ -256,6 +266,12 @@
     <h3>📈 Weekly Breakdown - Deriv R_100</h3>
     <div class="sub">Day-by-day PnL - last 7 days - Deriv</div>
     <div style="overflow-x:auto;"><table><thead><tr><th>Date</th><th>Trades</th><th>Wins</th><th>Losses</th><th>Total PnL</th></tr></thead><tbody id="derivWeeklyBody"><tr><td colspan="5">Connect to load Deriv weekly report.</td></tr></tbody></table></div>
+  </div>
+
+  <div class="card">
+    <h3>📈 Weekly Breakdown - Combined SOL + Deriv</h3>
+    <div class="sub">Day-by-day PnL - last 7 days - Both together</div>
+    <div style="overflow-x:auto;"><table><thead><tr><th>Date</th><th>SOL Trades</th><th>Deriv Trades</th><th>SOL PnL</th><th>Deriv PnL</th><th>Combined PnL</th></tr></thead><tbody id="combinedWeeklyBody"><tr><td colspan="6">Connect to load combined weekly report.</td></tr></tbody></table></div>
   </div>
 
   <div class="row2">
@@ -288,20 +304,18 @@
       <div id="copyMsg" class="msg" style="margin-top:8px;"></div>
     </div>
     <div class="card">
-      <h3>📈 Deriv - How It Trades - V14.6</h3>
-      <div class="sub">Reversal - bet price snaps back • Price via Public WS + Ping 30s</div>
+      <h3>📈 Deriv - How It Trades - V14.6 FAST</h3>
+      <div class="sub">Reversal - bet price snaps back • Price via Public WS + Ping 30s • NO confirmation - enter immediately</div>
       <div class="report-box">
         <div class="s" style="font-size:0.85rem;line-height:1.6;">
           <b>Signal - ALL must pass:</b><br/>
-          - <b>1. STREAK 3 REVERSAL:</b> 3 ticks in a row same direction<br/>
-          &nbsp;&nbsp;UP, UP, UP -> wait for DOWN confirmation -> BUY DOWN (PUT)<br/>
-          &nbsp;&nbsp;DOWN, DOWN, DOWN -> wait for UP confirmation -> BUY UP (CALL)<br/>
+          - <b>1. STREAK 3 REVERSAL FAST:</b> 3 ticks in a row same direction - enter IMMEDIATELY, no 4th tick<br/>
+          &nbsp;&nbsp;UP, UP, UP -> BUY DOWN (PUT) immediately<br/>
+          &nbsp;&nbsp;DOWN, DOWN, DOWN -> BUY UP (CALL) immediately<br/>
           &nbsp;&nbsp;1 flat tick (0 move) allowed in the streak - 2 UP + 1 flat still counts<br/>
-          - <b>2. MOVE >= 0.8:</b> Price moved 0.8+ points in those first 3 ticks<br/>
+          - <b>2. MOVE >= 0.5:</b> Price moved 0.5+ points in those 3 ticks<br/>
           &nbsp;&nbsp;If move is small / flat, NO trade - skip it<br/>
-          - <b>3. CONFIRMATION TICK:</b> 4th tick must go opposite direction<br/>
-          &nbsp;&nbsp;3 UP + 1 more UP = SKIP, no reversal yet<br/>
-          &nbsp;&nbsp;3 DOWN + 1 more DOWN = SKIP, no reversal yet<br/>
+          - <b>NO CONFIRMATION TICK</b> - V14.5 FAST was the one that gave 5-in-a-row wins<br/>
           - <b>NO EMA</b> - EMA removed<br/><br/>
           <b>Trade:</b><br/>
           - Stake $0.35 fixed, 1 at a time<br/>
@@ -312,7 +326,8 @@
           - Then scan again from fresh ticks<br/><br/>
           <b>Safety:</b><br/>
           - 3 losses in a row → Pause 15m, then streak resets<br/>
-          - Daily loss -$1.20 → Stop for day<br/>
+          - Daily profit +$1.00 → Stop for day - profit locked<br/>
+          - Daily loss -$1.80 → Stop for day<br/>
           - Results: Contract profit first, balance-diff backup<br/>
           - 1 token: DERIV_MODE=demo / live
         </div>
@@ -393,6 +408,10 @@
     const netAt = (p)=>{ const g=(p-entry)*qty; const f=(entry*qty+p*qty)*0.001; return g-f; };
     return { hardSell1Price: hs1, hardSell1ProfitNet: netAt(hs1), hardSell1ProfitGross: (hs1-entry)*qty, hardSell2Price: hs2, hardSell2ProfitNet: netAt(hs2), hardSell2ProfitGross: (hs2-entry)*qty, trailingActive: false, trailingStopPrice: null, distanceToHardSell1Percent: ((hs1-now)/entry)*100, hardSell1Text: `HARD SELL 1 at ${fmt(hs1)} (+0.8%)`, hardSell2Text: `HARD SELL 2 at ${fmt(hs2)} (+2.2%)`, trailStartPrice: hs1, trailStartProfitNet: netAt(hs1), trailStartProfitGross: (hs1-entry)*qty, trailStartText: `HARD SELL 1 at ${fmt(hs1)} (+0.8%)`, trailStopText: 'NO TRAIL - NO PULLBACK' };
   }
+  function callAction(path){ apiFetch(path,'POST').then(()=>loadDashboard()).catch(e=>setMsg(e.message,true)); }
+  function manualBuyConfirm(){ if(confirm('MANUAL BUY NOW? Bypasses Ceiling / Drop Guard / Dip / Cooldown. Still blocks if SOL <= $56.')){ callAction('/api/admin/buy'); } }
+  function panicSellConfirm(){ if(confirm('PANIC SELL? Sell open SOL position immediately at market.')){ callAction('/api/admin/sell'); } }
+  async function updateConfig(){ const amt=Number(document.getElementById('tradeAmountInput').value); try{ await apiFetch('/api/admin/config','POST',{tradeAmountUsdt:amt}); setMsg('Saved.'); loadDashboard(); }catch(e){ setMsg(e.message,true); } }
 
   function renderDeriv(d){
     const dv = d.deriv;
@@ -405,33 +424,36 @@
     document.getElementById('topDerivNet').textContent = isDerivLive ? 'Deriv LIVE - REAL MONEY' : 'Deriv Demo - FAKE MONEY';
     document.getElementById('derivLiveWarn').style.display = isDerivLive ? 'block' : 'none';
     const badge = document.getElementById('derivStatusBadge');
+    const profitTarget = dv.dailyProfitTarget ?? d.config?.derivDailyProfit ?? 1.00;
+    const lossLimit = dv.dailyLossLimit ?? d.config?.derivDailyLoss ?? 1.80;
     if(!dv.enabled){ badge.textContent = 'DISABLED - NO DERIV_TOKEN'; badge.className = 'badge grey'; }
+    else if(dv.dailyStoppedReason === 'PROFIT'){ badge.textContent = 'STOPPED - DAILY +$1 PROFIT LOCKED'; badge.className = 'badge win'; }
+    else if(dv.dailyStoppedReason === 'LOSS'){ badge.textContent = 'STOPPED - DAILY -$1.80 LOSS'; badge.className = 'badge loss'; }
     else if(!dv.connected){ badge.textContent = 'DISCONNECTED'; badge.className = 'badge loss'; }
     else if(!dv.isRunning){ badge.textContent = 'PAUSED'; badge.className = 'badge amber'; }
     else if(dv.inTrade){ badge.textContent = 'IN TRADE - ' + (dv.currentType || ''); badge.className = 'badge amber'; }
     else { badge.textContent = 'RUNNING • ' + (isDerivLive ? 'LIVE' : 'DEMO'); badge.className = 'badge win'; }
-    // V14.6 - REVERSAL + CONFIRMATION, NO EMA, DURATION 3, MOVE 0.8, DAILY -1.20
-    document.getElementById('derivSub').textContent = `Symbol: ${dv.symbol || 'R_100'} • Mode: ${(dv.mode || 'demo').toUpperCase()} • Strategy: ${dv.strategy || 'STREAK 3 + CONFIRMATION + MOVE >= 0.8 - NO EMA'} • Stake $${fmtNum(dv.stake, 2)} fixed • Duration: ${dv.duration || '3 ticks'} • 1 at a time • 3 losses = Pause 15m • Daily loss -$1.20 = Stop • ${dv.transport || 'Public WS + Ping 30s'}`;
+    document.getElementById('derivSub').textContent = `Symbol: ${dv.symbol || 'R_100'} • Mode: ${(dv.mode || 'demo').toUpperCase()} • Strategy: ${dv.strategy || 'STREAK 3 FAST + MOVE >= 0.5 - NO EMA - NO CONFIRMATION'} • Stake $${fmtNum(dv.stake, 2)} fixed • Duration: ${dv.duration || '3 ticks'} • 1 at a time • 3 losses = Pause 15m • Daily profit +$${profitTarget} = Stop • Daily loss -$${lossLimit} = Stop • ${dv.transport || 'Public WS + Ping 30s'}`;
     document.getElementById('dBal').textContent = dv.balance != null ? '$' + Number(dv.balance).toFixed(2) : '-';
     document.getElementById('dBalSub').textContent = `Currency: ${dv.currency || 'USD'} • Login: ${dv.loginid || '-'}`;
     document.getElementById('dPrice').textContent = dv.lastPrice != null ? Number(dv.lastPrice).toFixed(2) : '-';
-    document.getElementById('dPriceSub').textContent = `Last Price: ${dv.lastPrice != null ? Number(dv.lastPrice).toFixed(2) : '-'} • NO EMA in V14.6 • Reversal + Confirmation only`;
-    document.getElementById('dStrategy').textContent = dv.strategy || 'STREAK 3 + CONFIRMATION + MOVE >= 0.8 - NO EMA';
-    document.getElementById('dStrategySub').textContent = `3 UP + 1 DOWN -> BUY DOWN (PUT) • 3 DOWN + 1 UP -> BUY UP (CALL) • If you see BUY UP on UP streak, backend is OLD`;
-    document.getElementById('dStreak').textContent = `Streak: ${dv.streak ?? 3} in a row + 1 confirmation • Move >= ${dv.minMove ?? 0.8} • Duration: ${dv.duration || '3 ticks'}`;
-    document.getElementById('dStreakSub').textContent = `Need 3 UP + Move 0.8 + 1 DOWN for BUY DOWN • 3 DOWN + Move 0.8 + 1 UP for BUY UP • Flat / Mixed = NO trade • 1 flat tick allowed in streak`;
+    document.getElementById('dPriceSub').textContent = `Last Price: ${dv.lastPrice != null ? Number(dv.lastPrice).toFixed(2) : '-'} • NO EMA • NO CONFIRMATION • FAST only`;
+    document.getElementById('dStrategy').textContent = dv.strategy || 'STREAK 3 FAST + MOVE >= 0.5 - NO EMA - NO CONFIRMATION';
+    document.getElementById('dStrategySub').textContent = `3 UP -> BUY DOWN (PUT) immediately • 3 DOWN -> BUY UP (CALL) immediately • If you see CONFIRMATION, backend is OLD`;
+    document.getElementById('dStreak').textContent = `Streak: ${dv.streak ?? 3} in a row • Move >= ${dv.minMove ?? 0.5} • Duration: ${dv.duration || '3 ticks'} • NO confirmation tick`;
+    document.getElementById('dStreakSub').textContent = `Need 3 UP + Move 0.5 for BUY DOWN • 3 DOWN + Move 0.5 for BUY UP • Flat / Mixed = NO trade • 1 flat tick allowed in streak`;
     const dpnl = Number(dv.dailyPnl || 0);
     const dPnlEl = document.getElementById('dDailyPnl');
     dPnlEl.textContent = fmtPnl(dpnl);
     dPnlEl.className = 'v ' + (dpnl >= 0 ? 'win' : 'loss');
-    document.getElementById('dDailySub').textContent = `Daily limit: -$1.20 • ${dpnl <= -1.20 ? '⛔ STOPPED FOR TODAY' : 'OK'}`;
+    document.getElementById('dDailySub').textContent = dv.dailyStoppedReason === 'PROFIT' ? `✅ PROFIT LOCKED +$${profitTarget} - STOPPED FOR TODAY` : dv.dailyStoppedReason === 'LOSS' ? `⛔ LOSS STOPPED -$${lossLimit} - STOPPED FOR TODAY` : `Daily profit: +$${profitTarget} • Daily loss: -$${lossLimit} • ${dpnl >= profitTarget ? '⛔ PROFIT HIT' : dpnl <= -lossLimit ? '⛔ LOSS HIT' : 'OK'}`;
     document.getElementById('dInTrade').textContent = dv.inTrade ? 'YES - ' + (dv.currentType === 'CALL' ? 'BUY UP' : 'BUY DOWN') : 'NO';
-    document.getElementById('dInTradeSub').textContent = dv.inTrade ? `Contract: ${dv.currentContractId || '-'} • 3 ticks` : 'Waiting for REVERSAL STREAK + CONFIRMATION + MOVE signal';
+    document.getElementById('dInTradeSub').textContent = dv.inTrade ? `Contract: ${dv.currentContractId || '-'} • 3 ticks` : 'Waiting for REVERSAL STREAK 3 FAST + MOVE 0.5 signal';
     document.getElementById('dTrades').textContent = dv.tradesToday ?? 0;
     document.getElementById('dWL').textContent = `W:${dv.winsToday ?? 0} L:${dv.lossesToday ?? 0} • Streak:${dv.consecutiveLosses ?? 0}/3`;
     document.getElementById('dStake').textContent = '$' + fmtNum(dv.stake, 2);
     document.getElementById('dSignal').textContent = dv.lastSignal || dv.signal || 'Waiting for first tick...';
-    document.getElementById('dSignalSub').textContent = dv.cooldownUntil && dv.cooldownUntil > Date.now() ? `Cooldown: ${Math.ceil((dv.cooldownUntil - Date.now())/60000)}m left - 3 losses OR 15s post-trade wait` : 'No cooldown - scanning for REVERSAL STREAK 3 + CONFIRMATION + MOVE 0.8';
+    document.getElementById('dSignalSub').textContent = dv.dailyStoppedReason ? `Stopped for today: ${dv.dailyStoppedReason} - resumes tomorrow` : dv.cooldownUntil && dv.cooldownUntil > Date.now() ? `Cooldown: ${Math.ceil((dv.cooldownUntil - Date.now())/60000)}m left - 3 losses OR 15s post-trade wait` : 'No cooldown - scanning for REVERSAL STREAK 3 FAST + MOVE 0.5';
     document.getElementById('dWsStatus').textContent = dv.connected ? `✅ CONNECTED • Ticks: ${dv.pollCount ?? 0}` : '❌ DISCONNECTED';
     document.getElementById('dWsStatus').className = 'v ' + (dv.connected ? 'win' : 'loss');
     document.getElementById('dWsSub').textContent = dv.lastPollAt ? `Last tick: ${new Date(Number(dv.lastPollAt)).toLocaleTimeString()} • ${dv.lastPollError ? 'Error: ' + dv.lastPollError : 'No WS error - Ping 30s active'}` : (dv.lastPollError ? 'Error: ' + dv.lastPollError : 'No ticks yet');
@@ -449,17 +471,19 @@
     }
     const banner = document.getElementById('derivBanner');
     if(!dv.enabled){ banner.className = 'pos-banner flat'; document.getElementById('derivBannerText').textContent = 'Deriv disabled - add DERIV_TOKEN in Render Env'; document.getElementById('derivBannerRight').textContent = '-'; }
+    else if(dv.dailyStoppedReason === 'PROFIT'){ banner.className = 'pos-banner'; document.getElementById('derivBannerText').textContent = `✅ DAILY PROFIT +$${profitTarget} LOCKED - Deriv stopped for today`; document.getElementById('derivBannerRight').textContent = fmtPnl(dpnl); }
+    else if(dv.dailyStoppedReason === 'LOSS'){ banner.className = 'pos-banner red'; document.getElementById('derivBannerText').textContent = `⛔ Deriv stopped - Daily loss -$${lossLimit} hit`; document.getElementById('derivBannerRight').textContent = fmtPnl(dpnl); }
     else if(dv.inTrade){ banner.className = 'pos-banner amber'; document.getElementById('derivBannerText').textContent = `In Deriv trade: ${dv.currentType === 'CALL' ? 'BUY UP' : 'BUY DOWN'} • Stake $${fmtNum(dv.stake, 2)} • Waiting 3 ticks`; document.getElementById('derivBannerRight').textContent = `Contract ${dv.currentContractId || '-'}`; }
     else if(dv.cooldownUntil && dv.cooldownUntil > Date.now()){ banner.className = 'pos-banner amber'; document.getElementById('derivBannerText').textContent = 'Deriv paused - 3 losses (15m) or 15s post-trade wait'; document.getElementById('derivBannerRight').textContent = `${Math.ceil((dv.cooldownUntil - Date.now())/60000)}m left`; }
-    else if(dpnl <= -1.20){ banner.className = 'pos-banner red'; document.getElementById('derivBannerText').textContent = 'Deriv stopped - Daily loss -$1.20 hit'; document.getElementById('derivBannerRight').textContent = fmtPnl(dpnl); }
-    else { banner.className = 'pos-banner flat'; document.getElementById('derivBannerText').textContent = dv.lastSignal || dv.signal || 'Waiting for REVERSAL STREAK 3 + CONFIRMATION + MOVE 0.8'; document.getElementById('derivBannerRight').textContent = `Daily: ${fmtPnl(dpnl)} • Trades: ${dv.tradesToday ?? 0}`; }
+    else if(dpnl >= profitTarget){ banner.className = 'pos-banner'; document.getElementById('derivBannerText').textContent = 'Deriv stopped - Daily profit +$1 hit'; document.getElementById('derivBannerRight').textContent = fmtPnl(dpnl); }
+    else if(dpnl <= -lossLimit){ banner.className = 'pos-banner red'; document.getElementById('derivBannerText').textContent = 'Deriv stopped - Daily loss -$1.80 hit'; document.getElementById('derivBannerRight').textContent = fmtPnl(dpnl); }
+    else { banner.className = 'pos-banner flat'; document.getElementById('derivBannerText').textContent = dv.lastSignal || dv.signal || 'Waiting for REVERSAL STREAK 3 FAST + MOVE 0.5'; document.getElementById('derivBannerRight').textContent = `Daily: ${fmtPnl(dpnl)} • Trades: ${dv.tradesToday ?? 0}`; }
     const dtbody = document.getElementById('derivTradesBody');
     const dtrades = dv.trades || [];
     if(!dtrades.length){ dtbody.innerHTML = '<tr><td colspan="8">No Deriv trades yet.</td></tr>'; }
     else {
       dtbody.innerHTML = dtrades.map(t => `<tr><td>${t.tradeNumber ?? t.id}</td><td>${t.date || ''}</td><td><span class="badge ${t.type === 'CALL' ? 'win' : 'loss'}">${t.type === 'CALL' ? 'BUY UP' : 'BUY DOWN'}</span></td><td>$${fmtNum(t.stake, 2)}</td><td>${t.entryPrice}</td><td>${t.exitPrice}</td><td class="${Number(t.pnl) >= 0 ? 'win' : 'loss'}">${fmtPnl(t.pnl)}</td><td><span class="badge ${t.outcome === 'WIN' ? 'win' : 'loss'}">${t.outcome}</span></td></tr>`).join('');
     }
-    // V14.6 - Deriv Daily + Weekly from dashboard (deriv.dailyReport / deriv.weeklyReport / top-level derivDailyReport / derivWeeklyReport)
     const dd = dv.dailyReport || d.derivDailyReport || null;
     if(dd){
       document.getElementById('derivDailyDate').textContent = dd.date || 'Today';
@@ -484,6 +508,22 @@
         wbody.innerHTML = dw.days.map(day => `<tr><td>${day.date}</td><td>${day.trades}</td><td>${day.wins}</td><td>${day.losses}</td><td class="${(day.totalPnl ?? 0) >= 0 ? 'win' : 'loss'}">${fmtPnl(day.totalPnl)}</td></tr>`).join('');
       }
     }
+    // Combined weekly - from backend V14.6
+    const cw = d.combinedWeeklyReport || null;
+    if(cw){
+      const s = cw.summary || {};
+      const el = document.getElementById('combinedWeeklyTotal');
+      el.textContent = fmtPnl(s.combinedPnl);
+      el.className = 'report-total ' + ((s.combinedPnl || 0) >= 0 ? 'win' : 'loss');
+      document.getElementById('combinedWeeklyVerdict').textContent = s.verdict || '';
+      document.getElementById('combinedWeeklyBreakdown').textContent = `Trades: ${s.totalTrades} • Wins: ${s.totalWins} • Losses: ${s.totalLosses} • Win Rate: ${s.winRate}% • SOL: ${fmtPnl(s.solPnl)} • Deriv: ${fmtPnl(s.derivPnl)}`;
+      const cbody = document.getElementById('combinedWeeklyBody');
+      if(!cw.days || cw.days.length === 0){
+        cbody.innerHTML = '<tr><td colspan="6">No trades in last 7 days.</td></tr>';
+      } else {
+        cbody.innerHTML = cw.days.map(day => `<tr><td>${day.date}</td><td>${day.solTrades}</td><td>${day.derivTrades}</td><td class="${(day.solPnl ?? 0) >= 0 ? 'win' : 'loss'}">${fmtPnl(day.solPnl)}</td><td class="${(day.derivPnl ?? 0) >= 0 ? 'win' : 'loss'}">${fmtPnl(day.derivPnl)}</td><td class="${(day.combinedPnl ?? 0) >= 0 ? 'win' : 'loss'}">${fmtPnl(day.combinedPnl)}</td></tr>`).join('');
+      }
+    }
   }
 
   async function loadDashboard(){
@@ -496,7 +536,7 @@
       renderDeriv(d);
       const pill=document.getElementById('pillStatus');
       const dot=document.getElementById('liveDot');
-      pill.textContent = `${d.status} • ${isLive?'LIVE': d.network==='BINANCE_TESTNET'?'TESTNET':d.network} • ${d.market.dateWAT||''} • 24/7 • V14.6 - SOL DIP -0.5% + DERIV R_100 REVERSAL STREAK 3 + CONFIRMATION + MOVE 0.8 + 3 TICKS`;
+      pill.textContent = `${d.status} • ${isLive?'LIVE': d.network==='BINANCE_TESTNET'?'TESTNET':d.network} • ${d.market.dateWAT||''} • 24/7 • V14.6 - SOL DIP -0.5% + DERIV R_100 REVERSAL STREAK 3 FAST + MOVE 0.5 + 3 TICKS`;
       dot.className = 'dot ' + (d.status==='RUNNING' ? '' : 'paused');
 
       const dg = d.dropGuard || (d.market && d.market.dropGuard) || null;
@@ -552,7 +592,7 @@
       const hs2Pos = d.position.hardSell2Price || d.position.takeProfitPrice || null;
       document.getElementById('mTPSL').textContent = inPos ? `${fmt(hs1Pos,2)} / ${fmt(hs2Pos,2)}` : '-';
 
-      document.getElementById('autoLossLine').textContent = `V14.6: SOL DIP BUY -0.5% • DROP GUARD -1.5% • FLOOR $56 • CEILING $71 AUTO ONLY • AUTO BUY ZONE $56 - $71 • HARD SELL 1 +0.8% • NO SL • NO TRAIL • Cooldown 15m • Auto Daily Loss Limit: $${Number(d.config.maxDailyLossUsdt||0).toFixed(2)} (8% of $${Number(d.config.tradeAmountUsdt||0).toFixed(2)}) • DERIV R_100: REVERSAL STREAK 3 + CONFIRMATION + MOVE 0.8, $0.35 fixed, 3 ticks, Daily -$1.20`;
+      document.getElementById('autoLossLine').textContent = `V14.6: SOL DIP BUY -0.5% • DROP GUARD -1.5% • FLOOR $56 • CEILING $71 AUTO ONLY • AUTO BUY ZONE $56 - $71 • HARD SELL 1 +0.8% • NO SL • NO TRAIL • Cooldown 15m • Auto Daily Loss Limit: $${Number(d.config.maxDailyLossUsdt||0).toFixed(2)} (8% of $${Number(d.config.tradeAmountUsdt||0).toFixed(2)}) • DERIV R_100: REVERSAL STREAK 3 FAST + MOVE 0.5, $0.35 fixed, 3 ticks, Daily +$1.00 / -$1.80`;
 
       const banner=document.getElementById('posBanner');
       if(inPos){
@@ -709,27 +749,11 @@
       const logsText=(d.logs||[]).join('\n')||'No logs yet.';
       lastLogsText = logsText;
       document.getElementById('logsBox').textContent = logsText;
-      setMsg(`Synced at ${new Date().toLocaleTimeString()} • ${d.network} • 24/7 • V14.6 - SOL DIP -0.5% + DERIV R_100 REVERSAL STREAK 3 + CONFIRMATION + MOVE 0.8 + 3 TICKS • ${dgText} • ${fgText} • ${cgText} • ${dipText}`);
+      setMsg(`Synced at ${new Date().toLocaleTimeString()} • ${d.network} • 24/7 • V14.6 - SOL DIP -0.5% + DERIV R_100 REVERSAL STREAK 3 FAST + MOVE 0.5 + 3 TICKS • ${dgText} • ${fgText} • ${cgText} • ${dipText}`);
     }catch(e){ setMsg(e.message, true); }
   }
-
-  async function callAction(path){
-    try{ const r=await apiFetch(path,'POST'); setMsg(r.message||'Done'); await loadDashboard(); }catch(e){ setMsg(e.message,true); }
-  }
-  async function updateConfig(){
-    const tradeAmountUsdt=Number(document.getElementById('tradeAmountInput').value);
-    const requireBounceTick=false;
-    try{ const r=await apiFetch('/api/admin/config','POST',{tradeAmountUsdt,requireBounceTick}); setMsg(r.message||'Config updated'); await loadDashboard(); }catch(e){ setMsg(e.message,true); }
-  }
-  async function panicSellConfirm(){ if(!confirm('Sell open SOL position immediately at market?')) return; await callAction('/api/admin/sell'); }
-  async function manualBuyConfirm(){
-    const amt = document.getElementById('tradeAmountInput').value || '5.5';
-    if(!confirm(`MANUAL BUY NOW?\n\nBuy $${amt} SOL at market NOW?\n\nThis bypasses Ceiling $71 / Drop Guard / Dip / Cooldown.\nIt still BLOCKS if SOL <= $56 Floor or already in position.\n\nBot will set HARD SELL 1 +0.8% automatically.`)) return;
-    await callAction('/api/admin/buy');
-  }
-
-  if(apiUrlEl.value && secretEl.value) loadDashboard();
-  setInterval(()=>{ if(apiUrlEl.value && secretEl.value) loadDashboard(); }, 15000);
+  window.addEventListener('load', ()=>{ if(apiUrlEl.value && secretEl.value) loadDashboard(); });
+  setInterval(()=>{ if(apiUrlEl.value && secretEl.value && !isTyping()) loadDashboard(); }, 15000);
 </script>
 </body>
 </html>
